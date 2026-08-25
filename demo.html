@@ -158,8 +158,10 @@
 @media(prefers-reduced-motion:reduce){
   .scene,.scene *{animation:none !important; transition:none !important}
   .film .scene.on{opacity:1; visibility:visible}
-  #s5 .v{opacity:1 !important; transform:none !important}
-  #s5 .end{display:none !important}
+  /* revela os elementos que normalmente entram por animação */
+  #s2 .buyer, #s3 .alert, #s4 .reading, #s5 .v{opacity:1 !important; transform:none !important}
+  /* esconde os efeitos de varredura que ficariam congelados */
+  #s1 .sig, #s1 .scan, #s1 .x60, #s4 .grid, #s4 .line, #s5 .end{display:none !important}
 }
 </style>
 
@@ -269,13 +271,11 @@
   const total=scenes.reduce((a,[,d])=>a+d,0);
   film.style.setProperty('--total', total+'ms');
   let timers=[];
-  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   function clearTimers(){timers.forEach(clearTimeout);timers=[];}
   function activate(id){scenes.forEach(([sid])=>document.getElementById(sid).classList.toggle('on', sid===id));}
 
   function play(){
-    if(reduce){ film.classList.add('reduced','ended'); activate('s5'); return; }
     clearTimers(); film.classList.remove('ended','playing');
     const bar=film.querySelector('.track i');
     bar.style.transition='none'; bar.style.width='0%';
