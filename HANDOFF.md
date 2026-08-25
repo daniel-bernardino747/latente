@@ -57,6 +57,27 @@ Protótipo de mercado: **marca d'água forense invisível para fotógrafos**.
 
 ---
 
+## 4b. Modelo de verificação (virada 25/08 — importante)
+
+O "rastreio" não é **descoberta de identidade** ("de quem é a foto?" — geralmente óbvio,
+a pessoa está ali no post). O valor real é **verificação de licença**: no modelo autoral/
+banco de imagens, a mesma foto é vendida pra N compradores, e a pergunta que dói é
+**"esse uso é autorizado?"**.
+
+- **O selo é por VENDA, não por foto.** Cada compra gera assinatura única (comprador + licença).
+- **A verificação responde 3 estados**, cruzando com o registro automaticamente (sem abrir lista na mão):
+  1. Selo de comprador ativo → **uso autorizado**.
+  2. Sem selo / selo desconhecido → **nunca foi vendida** (pirataria direta).
+  3. Selo do comprador Y, uso fora da licença de Y (ou Y redistribuiu) → **vazou do Y**.
+- **Verificação por imagem** (subir arquivo) = grátis + demo (a ideia inicial). Funciona hoje em cópias intactas.
+- **Verificação por link** (colar URL do Instagram) = só nos planos pagos. Depende de:
+  (a) servidor pra buscar a imagem (navegador não puxa do IG por CORS) e
+  (b) **selo robusto a recompressão** (o IG recomprime em JPEG e mata o LSB atual).
+  → Estúdio = por link sob demanda; Agência = monitor automático (busca reversa).
+
+Pergunta em aberto p/ a copy: a licença típica permite o comprador republicar (uso) ou é
+pessoal/proibido republicar? Isso decide se "achou no Insta do comprador" é legítimo ou violação.
+
 ## 5. O QUE DÁ PRA FAZER EM SEGUIDA (roadmap)
 
 **Prioridade alta — o que justifica cobrar:**
