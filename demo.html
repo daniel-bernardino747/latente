@@ -23,7 +23,6 @@
   background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>")}
 .film::before{content:""; position:absolute; inset:0; pointer-events:none; z-index:38; box-shadow:inset 0 0 120px 34px rgba(0,0,0,.55)}
 
-/* minimal top time-line only */
 .hud{position:absolute; top:0; left:0; right:0; z-index:36}
 .hud .track{height:2px; background:rgba(255,255,255,.06); overflow:hidden}
 .hud .track i{display:block; height:100%; width:0; background:var(--accent); opacity:.85}
@@ -34,9 +33,9 @@
 
 .cap{position:absolute; inset:0; z-index:20; pointer-events:none; display:grid; place-content:center; text-align:center; padding:8% 7%}
 .cap.low{align-content:end; padding-bottom:8%}
-.cap::before{content:""; position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); width:82%; height:52%;
-  background:radial-gradient(60% 60% at 50% 50%, rgba(12,10,7,.82), rgba(12,10,7,0) 72%); z-index:-1}
-.cap.low::before{top:auto; bottom:0; transform:translateX(-50%); height:44%}
+.cap::before{content:""; position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); width:84%; height:54%;
+  background:radial-gradient(60% 60% at 50% 50%, rgba(12,10,7,.85), rgba(12,10,7,0) 72%); z-index:-1}
+.cap.low::before{top:auto; bottom:0; transform:translateX(-50%); height:46%}
 .cap .lines{position:relative; display:grid}
 .cap .lines .l1,.cap .lines .l2{grid-area:1/1; opacity:0}
 .cap h2{font-family:"Fraunces",serif; font-weight:500; font-size:clamp(19px,4.4cqw,40px); line-height:1.06; text-wrap:balance}
@@ -50,116 +49,60 @@
 @keyframes lineIn{0%{opacity:0; transform:translateY(20px) scale(.95); filter:blur(5px)}16%{opacity:1; transform:translateY(0) scale(1); filter:blur(0)}100%{opacity:1; transform:translateY(0) scale(1); filter:blur(0)}}
 @keyframes tossL{0%{opacity:0; transform:translate(-130cqw,-14cqw) rotate(-46deg) scale(.68)}55%{opacity:1}80%{transform:translate(2.5cqw,1.4cqw) rotate(-9deg) scale(1.05)}92%{transform:translate(-.5cqw,-.3cqw) rotate(-4deg) scale(.99)}100%{opacity:1; transform:translate(0,0) rotate(-5.5deg) scale(1)}}
 @keyframes tossR{0%{opacity:0; transform:translate(130cqw,-12cqw) rotate(46deg) scale(.68)}55%{opacity:1}80%{transform:translate(-2.5cqw,1.4cqw) rotate(9deg) scale(1.05)}92%{transform:translate(.5cqw,-.3cqw) rotate(4deg) scale(.99)}100%{opacity:1; transform:translate(0,0) rotate(5.5deg) scale(1)}}
+@keyframes miniIn{0%{opacity:0; transform:scale(.35) rotate(var(--r))}60%{opacity:1}100%{opacity:.97; transform:scale(1) rotate(var(--r))}}
+@keyframes miniCalm{0%{opacity:0; transform:translateY(14px) scale(.7) rotate(var(--r))}100%{opacity:1; transform:translateY(0) scale(1) rotate(var(--r))}}
+@keyframes miniFall{to{opacity:0; transform:translateY(62cqw) rotate(calc(var(--r) + 55deg)) scale(.9)}}
+@keyframes bridgeIn{0%{opacity:0; transform:scale(.82); filter:blur(7px)}100%{opacity:1; transform:scale(1); filter:blur(0)}}
 @keyframes popIn{0%{opacity:0; transform:translateY(26px) scale(.82)}100%{opacity:1; transform:translateY(0) scale(1)}}
 @keyframes sigpulse{0%{opacity:0}35%{opacity:.5}72%{opacity:.5}100%{opacity:0}}
-@keyframes fadein{0%{opacity:0; transform:translateY(6px)}100%{opacity:1; transform:translateY(0)}}
 @keyframes endIn{0%{opacity:0; transform:scale(.9)}100%{opacity:1; transform:scale(1)}}
-@keyframes bridgeIn{0%{opacity:0; transform:scale(.82); filter:blur(7px)}100%{opacity:1; transform:scale(1); filter:blur(0)}}
-@keyframes blast{0%{transform:translateY(0) scale(1); filter:blur(0)}100%{transform:translateY(-52cqw) scale(1.08); filter:blur(9px); opacity:.05}}
-@keyframes streakUp{0%{opacity:0; transform:translateY(30cqw)}30%{opacity:.5}100%{opacity:0; transform:translateY(-60cqw)}}
-@keyframes beamSweep{0%{top:-6%}100%{top:104%}}
-@keyframes shake{10%{transform:translate(-7px,4px) rotate(-.4deg)}20%{transform:translate(6px,-5px) rotate(.5deg)}30%{transform:translate(-8px,-3px) rotate(-.3deg)}40%{transform:translate(7px,5px)}50%{transform:translate(-5px,3px) rotate(.3deg)}60%{transform:translate(5px,-4px)}70%{transform:translate(-4px,2px)}80%{transform:translate(3px,-2px)}90%{transform:translate(-2px,1px)}0%,100%{transform:translate(0,0)}}
-@keyframes flash{0%{opacity:0}8%{opacity:.7}100%{opacity:0}}
-@keyframes slam{0%{opacity:0; transform:scale(2.6); filter:blur(9px)}55%{opacity:1; transform:scale(.92); filter:blur(0)}75%{transform:scale(1.04)}100%{opacity:1; transform:scale(1)}}
-@keyframes glitchFlick{0%,100%{opacity:0}5%,9%{opacity:.9}7%{transform:translateX(6px)}22%,26%{opacity:.7}24%{transform:translateX(-8px)}}
-@keyframes redglow{0%{border-color:var(--accent); box-shadow:0 0 0 0 transparent}100%{border-color:var(--alarm); box-shadow:0 0 0 1px var(--alarm),0 0 40px -6px var(--alarm)}}
-@keyframes greenglow{0%{border-color:var(--accent)}100%{border-color:var(--good); box-shadow:0 0 0 1px var(--good),0 0 34px -6px var(--good)}}
+@keyframes shake{10%{transform:translate(-7px,4px) rotate(-.4deg)}20%{transform:translate(6px,-5px) rotate(.5deg)}30%{transform:translate(-9px,-3px) rotate(-.4deg)}40%{transform:translate(8px,5px)}50%{transform:translate(-6px,3px) rotate(.3deg)}60%{transform:translate(6px,-4px)}70%{transform:translate(-4px,2px)}80%{transform:translate(3px,-2px)}90%{transform:translate(-2px,1px)}0%,100%{transform:translate(0,0)}}
 
-/* Scene 1: SELAR */
-#s1 .frame{width:78cqw; aspect-ratio:3/2; position:relative; will-change:transform}
-#s1 .photo{position:absolute; inset:0}
-#s1.on .frame{animation:emerge 4.2s var(--e-slow) .2s both}
-#s1 .sig{position:absolute; inset:0; z-index:5; mix-blend-mode:screen; opacity:0; background-image:radial-gradient(circle at 50% 50%, rgba(233,105,74,.85) 0 1px, transparent 1.5px); background-size:8px 8px}
-#s1.on .sig{animation:sigpulse 3s ease 4s both}
-#s1.on .l1{animation:lineSwap 2.6s var(--e-soft) 1.2s both}
-#s1.on .l2{animation:lineIn 3s var(--e-soft) 3.9s both}
+/* ===== Scene 1: CONTROLE → CAOS ===== */
+#s1 .swarm{position:absolute; inset:0; z-index:2}
+#s1 .mini{position:absolute; aspect-ratio:3/2; border-radius:6px; background-size:cover; background-position:center; border:1px solid rgba(255,255,255,.10); box-shadow:0 8px 22px -10px #000; opacity:0; transform:scale(.35) rotate(var(--r,0deg)); will-change:transform}
+#s1 .swarm .mini{animation:miniIn .6s var(--e-over) var(--d,2s) both}
+#s1 .swarm.fall .mini{animation:miniFall .95s cubic-bezier(.5,0,.9,.35) calc(var(--i,0)*13ms) forwards}
+#s1 .buyer{position:absolute; top:50%; margin-top:-11cqw; width:30cqw; opacity:0; z-index:6; will-change:transform}
+#s1 .b1{left:6cqw} #s1 .b2{right:6cqw}
+#s1 .buyer .photo{aspect-ratio:3/2}
+#s1 .buyer .tag{margin-top:8px; display:flex; align-items:center; justify-content:space-between; gap:8px; background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:7px 10px}
+#s1 .buyer .tag b{font-family:"Fraunces",serif; font-weight:600; font-size:clamp(11px,2.1cqw,15px)}
+#s1 .buyer .tag .id{font-family:"IBM Plex Mono",monospace; font-size:clamp(9px,1.7cqw,12px); color:var(--accent)}
+#s1.on .b1{animation:tossL 1.35s var(--e-toss) .6s both}
+#s1.on .b2{animation:tossR 1.35s var(--e-toss) 1.2s both}
+#s1 .stagearea.quake{animation:shake .6s ease both}
+#s1 .l2 em{color:var(--alarm)}
+#s1.on .l1{animation:lineSwap 4.6s var(--e-soft) .5s both}
+#s1.on .l2{animation:lineIn 2.6s var(--e-soft) 5.1s both}
 
-/* Scene 2: VENDER */
-#s2 .buyer{position:absolute; top:50%; margin-top:-11cqw; width:30cqw; opacity:0; will-change:transform}
-#s2 .b1{left:6cqw} #s2 .b2{right:6cqw}
-#s2 .buyer .photo{aspect-ratio:3/2}
-#s2 .buyer .tag{margin-top:8px; display:flex; align-items:center; justify-content:space-between; gap:8px; background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:7px 10px}
-#s2 .buyer .tag b{font-family:"Fraunces",serif; font-weight:600; font-size:clamp(11px,2.1cqw,15px)}
-#s2 .buyer .tag .id{font-family:"IBM Plex Mono",monospace; font-size:clamp(9px,1.7cqw,12px); color:var(--accent)}
-#s2.on .b1{animation:tossL 1.35s var(--e-toss) .6s both}
-#s2.on .b2{animation:tossR 1.35s var(--e-toss) 1.2s both}
-#s2.on .l1{animation:lineSwap 2.4s var(--e-soft) 2.5s both}
-#s2.on .l2{animation:lineIn 2.4s var(--e-soft) 4.7s both}
+/* ===== Scene 2: A LATENTE RESOLVE ===== */
+#s2 .bridge{display:grid; place-items:center; gap:16px; text-align:center; padding:0 8%}
+#s2 .bwm{font-family:"Fraunces",serif; font-weight:600; font-size:clamp(26px,6cqw,58px); letter-spacing:-.02em; display:flex; align-items:center; gap:12px; opacity:0}
+#s2 .bwm i{width:14px; height:14px; border-radius:50%; background:var(--accent); box-shadow:0 0 18px var(--accent)}
+#s2 .bsub{font-family:"Fraunces",serif; font-weight:500; font-size:clamp(22px,5cqw,46px); line-height:1.08; text-wrap:balance; opacity:0}
+#s2 .bsub em{font-style:italic; color:var(--good)}
+#s2.on .bwm{animation:bridgeIn .9s var(--e-over) .3s both}
+#s2.on .bsub{animation:lineIn 2.4s var(--e-soft) 1s both}
 
-/* Scene 3: VIRAL */
-#s3 .viral{width:40cqw; background:var(--panel); border:1px solid var(--line); border-radius:14px; overflow:hidden; box-shadow:0 26px 70px -24px #000; opacity:0; will-change:transform}
-#s3 .vhead{display:flex; align-items:center; gap:9px; padding:10px 12px}
-#s3 .ava{width:26px; height:26px; border-radius:50%; background:linear-gradient(135deg,var(--accent),var(--accent-deep)); flex:none}
-#s3 .vhead b{font-size:clamp(11px,2cqw,14px); display:block} #s3 .vhead span{font-size:clamp(9px,1.5cqw,11px); color:var(--muted)}
-#s3 .vphoto{aspect-ratio:16/10} #s3 .vphoto canvas{width:100%; height:100%; display:block}
-#s3 .vstats{display:flex; justify-content:space-around; padding:11px 6px; gap:6px}
-#s3 .st{display:flex; flex-direction:column; align-items:center; gap:1px}
-#s3 .st .ic{color:var(--accent); font-size:clamp(12px,2.2cqw,16px)}
-#s3 .st b{font-family:"IBM Plex Mono",monospace; font-weight:600; font-size:clamp(12px,2.6cqw,19px); font-variant-numeric:tabular-nums}
-#s3 .st .lb{font-size:clamp(8px,1.4cqw,10px); color:var(--muted); text-transform:uppercase; letter-spacing:.06em}
-#s3.on .viral{animation:popIn .9s var(--e-over) .2s both}
-#s3 .viral.blast{animation:blast .9s cubic-bezier(.5,0,.85,0) forwards}
-#s3 .streak{position:absolute; inset:0; z-index:6; pointer-events:none; opacity:0; background:repeating-linear-gradient(transparent 0 14px, rgba(233,105,74,.10) 14px 15px)}
-#s3.on .streak{animation:streakUp 1s linear 3.5s both}
-#s3.on .l2{animation:lineIn 2.2s var(--e-soft) 3.9s both}
-
-/* Scene 4: SCAN → FALHA */
-#s4 .scanwrap{position:relative; display:grid; place-items:center}
-#s4 .scanner{width:46cqw; aspect-ratio:3/2; position:relative; border-radius:12px; overflow:hidden; border:1px solid var(--accent); opacity:0; will-change:transform}
-#s4 .scanner .photo{position:absolute; inset:0; border:0; border-radius:0}
-#s4 .beam{position:absolute; left:0; right:0; height:4px; background:var(--accent); box-shadow:0 0 20px 4px var(--accent); z-index:6; top:-6%}
-#s4 .grid{position:absolute; inset:0; z-index:5; opacity:0; mix-blend-mode:screen; background-image:radial-gradient(circle at 50% 50%, rgba(233,105,74,.85) 0 1px, transparent 1.5px); background-size:9px 9px}
-#s4 .pct{position:absolute; right:10px; top:9px; z-index:7; font-family:"IBM Plex Mono",monospace; font-weight:600; font-size:clamp(13px,2.6cqw,20px); color:var(--accent); background:rgba(0,0,0,.4); padding:2px 8px; border-radius:8px}
-#s4 .fbwrap{position:absolute; inset:0; z-index:9; display:grid; place-items:center; pointer-events:none}
-#s4 .failbadge{width:clamp(52px,10cqw,92px); height:clamp(52px,10cqw,92px); border-radius:50%; background:var(--alarm); color:#170807; display:grid; place-items:center; font-weight:800; font-size:clamp(30px,6cqw,56px); opacity:0; box-shadow:0 0 46px -6px var(--alarm)}
-#s4 .flash{position:absolute; inset:0; background:var(--alarm); z-index:30; opacity:0; pointer-events:none}
-#s4 .glitch{position:absolute; inset:0; z-index:8; pointer-events:none; opacity:0; mix-blend-mode:screen; background:repeating-linear-gradient(0deg, transparent 0 6px, rgba(255,77,58,.14) 6px 8px, transparent 8px 20px)}
-#s4.on .scanner{animation:popIn .9s var(--e-over) .2s both, redglow .8s ease 3.3s both}
-#s4.on .beam{animation:beamSweep 1.15s linear .8s 2 both}
-#s4.on .grid{animation:sigpulse 2.6s ease 1s both}
-#s4.on .pct{opacity:0; animation:fadein .4s ease .8s both}
-#s4.on .fbwrap{}
-#s4.on .failbadge{animation:slam .5s cubic-bezier(.3,.7,.2,1) 3.4s both}
-#s4.on .flash{animation:flash .9s ease 3.3s both}
-#s4.on .glitch{animation:glitchFlick 1.4s steps(1) 3.3s both}
-#s4.on .stagearea{animation:shake .6s ease 3.3s both}
-#s4 .l2 em{color:var(--alarm)}
-#s4.on .l1{animation:lineSwap 3s var(--e-soft) .7s both}
-#s4.on .l2{animation:lineIn 2.6s var(--e-soft) 3.6s both}
-
-/* Scene 5: A LATENTE RESOLVE (ponte) */
-#s5 .bridge{display:grid; place-items:center; gap:16px; text-align:center; padding:0 8%}
-#s5 .bwm{font-family:"Fraunces",serif; font-weight:600; font-size:clamp(26px,6cqw,58px); letter-spacing:-.02em; display:flex; align-items:center; gap:12px; opacity:0}
-#s5 .bwm i{width:14px; height:14px; border-radius:50%; background:var(--accent); box-shadow:0 0 18px var(--accent)}
-#s5 .bsub{font-family:"Fraunces",serif; font-weight:500; font-size:clamp(22px,5cqw,46px); line-height:1.08; text-wrap:balance; opacity:0}
-#s5 .bsub em{font-style:italic; color:var(--good)}
-#s5.on .bwm{animation:bridgeIn .9s var(--e-over) .3s both}
-#s5.on .bsub{animation:lineIn 2.4s var(--e-soft) 1s both}
-
-/* Scene 6: SCAN → SUCESSO */
-#s6 .scanwrap{position:relative; display:grid; place-items:center}
-#s6 .scanner{width:46cqw; aspect-ratio:3/2; position:relative; border-radius:12px; overflow:hidden; border:1px solid var(--accent); opacity:0; will-change:transform}
-#s6 .scanner .photo{position:absolute; inset:0; border:0; border-radius:0}
-#s6 .beam{position:absolute; left:0; right:0; height:4px; background:var(--accent); box-shadow:0 0 20px 4px var(--accent); z-index:6; top:-6%}
-#s6 .grid{position:absolute; inset:0; z-index:5; opacity:0; mix-blend-mode:screen; background-image:radial-gradient(circle at 50% 50%, rgba(233,105,74,.85) 0 1px, transparent 1.5px); background-size:9px 9px}
-#s6 .pct{position:absolute; right:10px; top:9px; z-index:7; font-family:"IBM Plex Mono",monospace; font-weight:600; font-size:clamp(13px,2.6cqw,20px); color:var(--good); background:rgba(0,0,0,.4); padding:2px 8px; border-radius:8px}
-#s6 .found{margin-top:14px; display:flex; align-items:center; gap:12px; background:var(--panel); border:1px solid color-mix(in srgb,var(--good) 55%,var(--line)); border-radius:12px; padding:11px 16px; opacity:0}
-#s6 .found .chk{width:34px; height:34px; border-radius:50%; background:var(--good); color:#0e130f; display:grid; place-items:center; font-weight:800; font-size:20px; flex:none}
-#s6 .found b{font-family:"Fraunces",serif; font-weight:600; font-size:clamp(13px,2.4cqw,17px); display:block}
-#s6 .found span{font-family:"IBM Plex Mono",monospace; font-size:clamp(9px,1.7cqw,12px); color:var(--good)}
-#s6.on .scanner{animation:popIn .9s var(--e-over) .2s both, greenglow .8s ease 3.4s both}
-#s6.on .beam{animation:beamSweep 1.15s linear .8s 2 both}
-#s6.on .grid{animation:sigpulse 2.6s ease 1s both}
-#s6.on .pct{opacity:0; animation:fadein .4s ease .8s both}
-#s6.on .found{animation:popIn .8s var(--e-over) 3.5s both}
-#s6 .l2 em{color:var(--good)}
-#s6.on .l1{animation:lineSwap 2.8s var(--e-soft) .6s both}
-#s6.on .l2{animation:lineIn 2.4s var(--e-soft) 3.7s both}
-#s6 .end{position:absolute; inset:0; display:grid; place-items:center; z-index:15; opacity:0; background:radial-gradient(60% 60% at 50% 45%, rgba(16,13,10,.55), rgba(16,13,10,.97))}
-#s6.on .end{animation:endIn .9s var(--e-soft) 4.4s both}
-#s6 .end .wm{font-family:"Fraunces",serif; font-weight:600; font-size:clamp(26px,6cqw,56px); letter-spacing:-.02em; display:flex; align-items:center; gap:12px}
-#s6 .end .wm i{width:14px; height:14px; border-radius:50%; background:var(--accent); box-shadow:0 0 16px var(--accent)}
-#s6 .end .tl{color:var(--muted); font-size:clamp(12px,2.2cqw,17px); margin-top:8px; text-align:center}
+/* ===== Scene 3: SELAR → SEGURO ===== */
+#s3 .frame{width:38cqw; aspect-ratio:3/2; position:relative; z-index:5; will-change:transform}
+#s3 .frame .photo{position:absolute; inset:0}
+#s3 .sig{position:absolute; inset:0; z-index:2; mix-blend-mode:screen; opacity:0; background-image:radial-gradient(circle at 50% 50%, rgba(127,191,151,.85) 0 1px, transparent 1.5px); background-size:8px 8px}
+#s3.on .frame{animation:emerge 3.4s var(--e-slow) .2s both}
+#s3.on .sig{animation:sigpulse 3s ease 2.6s both}
+#s3 .swarm{position:absolute; inset:0; z-index:3}
+#s3 .mini{position:absolute; aspect-ratio:3/2; border-radius:6px; background-size:cover; background-position:center; border:1px solid rgba(127,191,151,.35); box-shadow:0 8px 22px -10px #000; opacity:0; transform:scale(.7) rotate(var(--r,0deg)); will-change:transform}
+#s3 .swarm .mini{animation:miniCalm .8s var(--e-soft) var(--d,2s) both}
+#s3 .mini .ok{position:absolute; top:-6px; right:-6px; width:16px; height:16px; border-radius:50%; background:var(--good); color:#0e130f; display:grid; place-items:center; font-size:10px; font-weight:800}
+#s3 .l2 em{color:var(--good)}
+#s3.on .l1{animation:lineSwap 3.6s var(--e-soft) 1s both}
+#s3.on .l2{animation:lineIn 2.8s var(--e-soft) 4.6s both}
+#s3 .end{position:absolute; inset:0; display:grid; place-items:center; z-index:15; opacity:0; background:radial-gradient(60% 60% at 50% 45%, rgba(16,13,10,.55), rgba(16,13,10,.97))}
+#s3.on .end{animation:endIn .9s var(--e-soft) 5.9s both}
+#s3 .end .wm{font-family:"Fraunces",serif; font-weight:600; font-size:clamp(28px,6.5cqw,60px); letter-spacing:-.02em; display:flex; align-items:center; gap:12px}
+#s3 .end .wm i{width:15px; height:15px; border-radius:50%; background:var(--accent); box-shadow:0 0 16px var(--accent)}
+#s3 .end .tl{color:var(--muted); font-size:clamp(12px,2.2cqw,17px); margin-top:8px; text-align:center}
 
 .replay{position:absolute; inset:0; z-index:60; display:none; place-items:center; background:rgba(10,8,5,.5); backdrop-filter:blur(2px)}
 .film.ended .replay{display:grid}
@@ -175,68 +118,37 @@
 <div class="film" id="film" aria-label="Vídeo case da Latente">
   <div class="hud"><div class="track"><i></i></div></div>
 
-  <!-- S1 SELAR -->
+  <!-- S1 CONTROLE → CAOS -->
   <div class="scene" id="s1">
-    <div class="stagearea"><div class="frame"><div class="photo"><canvas data-photo="7" width="540" height="360"></canvas></div><div class="sig"></div></div></div>
-    <div class="cap"><div class="lines"><h2 class="l1">Uma foto.</h2><h2 class="l2">Uma assinatura <em>invisível</em>.</h2></div></div>
-  </div>
-
-  <!-- S2 VENDER -->
-  <div class="scene" id="s2">
-    <div class="stagearea"></div>
-    <div class="buyer b1"><div class="photo"><canvas data-photo="7" width="360" height="240"></canvas></div><div class="tag"><b>Maria Silva</b><span class="id">selo #A1F3</span></div></div>
-    <div class="buyer b2"><div class="photo"><canvas data-photo="7" width="360" height="240"></canvas></div><div class="tag"><b>João Reis</b><span class="id">selo #B7C2</span></div></div>
-    <div class="cap"><div class="lines"><h2 class="l1">A mesma foto,<br>vários compradores.</h2><h2 class="l2">Cada cópia sabe <em>de quem é</em>.</h2></div></div>
-  </div>
-
-  <!-- S3 VIRAL -->
-  <div class="scene" id="s3">
     <div class="stagearea">
-      <div class="viral">
-        <div class="vhead"><div class="ava"></div><div><b>@umperfilqualquer</b><span>agora mesmo</span></div></div>
-        <div class="vphoto"><canvas data-photo="7" width="480" height="300"></canvas></div>
-        <div class="vstats">
-          <div class="st"><span class="ic">♥</span><b data-count="likes">0</b><span class="lb">curtidas</span></div>
-          <div class="st"><span class="ic">✎</span><b data-count="comments">0</b><span class="lb">comentários</span></div>
-          <div class="st"><span class="ic">↗</span><b data-count="shares">0</b><span class="lb">enviados</span></div>
-        </div>
-      </div>
-      <div class="streak"></div>
+      <div class="swarm" id="swarm1"></div>
+      <div class="buyer b1"><div class="photo"><canvas data-photo="7" width="360" height="240"></canvas></div><div class="tag"><b>Maria Silva</b><span class="id">selo #A1F3</span></div></div>
+      <div class="buyer b2"><div class="photo"><canvas data-photo="7" width="360" height="240"></canvas></div><div class="tag"><b>João Reis</b><span class="id">selo #B7C2</span></div></div>
     </div>
-    <div class="cap low"><div class="lines"><h2 class="l2">Virou <em>viral</em> — e ninguém lembrou de você.</h2></div></div>
-  </div>
-
-  <!-- S4 SCAN → FALHA -->
-  <div class="scene" id="s4">
-    <div class="stagearea"><div class="scanwrap">
-      <div class="scanner"><div class="photo"><canvas data-photo="7" width="440" height="293"></canvas></div>
-        <div class="grid"></div><div class="beam"></div><div class="pct"><span data-scan>0</span>%</div>
-        <div class="fbwrap"><div class="failbadge">✕</div></div></div>
+    <div class="cap"><div class="lines">
+      <h2 class="l1">Sua marca está segura<br>enquanto cabe nas suas mãos.</h2>
+      <h2 class="l2">Mas viram milhares de cópias.<br><em>Já não dá pra controlar.</em></h2>
     </div></div>
-    <div class="flash"></div><div class="glitch"></div>
-    <div class="cap low"><div class="lines">
-      <h2 class="l1">Você acha o uso. Mas cadê a prova?</h2>
-      <h2 class="l2">Nenhum selo — <em>impossível provar que é seu</em>.</h2></div></div>
   </div>
 
-  <!-- S5 A LATENTE RESOLVE -->
-  <div class="scene" id="s5">
+  <!-- S2 A LATENTE RESOLVE -->
+  <div class="scene" id="s2">
     <div class="stagearea"><div class="bridge">
       <div class="bwm serif"><i></i>Latente</div>
       <div class="bsub">Com a Latente, <em>isso se resolve</em>.</div>
     </div></div>
   </div>
 
-  <!-- S6 SCAN → SUCESSO -->
-  <div class="scene" id="s6">
-    <div class="stagearea"><div class="scanwrap">
-      <div class="scanner"><div class="photo"><canvas data-photo="7" width="440" height="293"></canvas></div>
-        <div class="grid"></div><div class="beam"></div><div class="pct"><span data-scan>0</span>%</div></div>
-      <div class="found"><div class="chk">✓</div><div><b>Selo encontrado</b><span>Maria Silva · #A1F3 · venda válida</span></div></div>
-    </div></div>
+  <!-- S3 SELAR → SEGURO -->
+  <div class="scene" id="s3">
+    <div class="stagearea">
+      <div class="swarm" id="swarm3"></div>
+      <div class="frame"><div class="photo"><canvas data-photo="7" width="480" height="320"></canvas></div><div class="sig"></div></div>
+    </div>
     <div class="cap low"><div class="lines">
-      <h2 class="l1">A mesma imagem — agora com a Latente.</h2>
-      <h2 class="l2">Rastreada em segundos — <em>seu trabalho está seguro</em>.</h2></div></div>
+      <h2 class="l1">Cada foto sai com a sua assinatura invisível.</h2>
+      <h2 class="l2">Mesmo que viralize, <em>seu controle está seguro</em>.</h2>
+    </div></div>
     <div class="end"><div style="display:grid; place-items:center"><div class="wm serif"><i></i>Latente</div><div class="tl">Sua assinatura vive dentro da foto.</div></div></div>
   </div>
 
@@ -266,42 +178,43 @@
     ctx.putImageData(im,0,0);
   }
   film.querySelectorAll('canvas[data-photo]').forEach(c=>paintPhoto(c,+c.dataset.photo));
+  // one reusable photo bitmap for the copies
+  const off=document.createElement('canvas'); off.width=360; off.height=240; paintPhoto(off,7);
+  const photoURL=off.toDataURL('image/jpeg',0.6);
 
-  const scenes=[['s1',6500],['s2',6500],['s3',5800],['s4',6000],['s5',3800],['s6',6200]];
+  const scenes=[['s1',7800],['s2',3800],['s3',7400]];
   const total=scenes.reduce((a,[,d])=>a+d,0);
-  let timers=[], gen=0;
+  let timers=[], gen=0, R=1;
+  function rand(){ R=(R*1103515245+12345)&0x7fffffff; return R/0x7fffffff; } // deterministic scatter
   function clearTimers(){timers.forEach(clearTimeout);timers=[];}
 
-  function countUp(el,target,dur,ease,g){
-    const t0=performance.now();
-    function step(now){ if(g!==gen)return; let p=Math.min(1,(now-t0)/dur); el.textContent=Math.round(target*ease(p)).toLocaleString('pt-BR'); if(p<1)requestAnimationFrame(step); }
-    requestAnimationFrame(step);
+  function fillSwarm(el, n, calm){
+    let html='';
+    for(let i=0;i<n;i++){
+      const left=(4+rand()*88).toFixed(1), top=(12+rand()*68).toFixed(1);
+      const r=(rand()*30-15).toFixed(1), w=(8+rand()*4).toFixed(1);
+      const d=calm ? (2.2+ (i/n)*2.0).toFixed(2) : (1.7 + Math.pow(i/n,1.7)*3.0).toFixed(2);
+      html+=`<div class="mini" style="left:${left}%;top:${top}%;width:${w}cqw;--r:${r}deg;--d:${d}s;--i:${i};background-image:url(${photoURL})">${calm?'<span class="ok">✓</span>':''}</div>`;
+    }
+    el.innerHTML=html;
   }
-  function scanPct(sceneId,g){
-    const el=document.getElementById(sceneId).querySelector('[data-scan]');
-    timers.push(setTimeout(()=>{ if(g!==gen)return; const t0=performance.now(),dur=2500;
-      function step(now){ if(g!==gen)return; let p=Math.min(1,(now-t0)/dur); el.textContent=Math.round(100*(1-Math.pow(1-p,2))); if(p<1)requestAnimationFrame(step); }
-      requestAnimationFrame(step);
-    },800));
-  }
+
   const enter={
-    s3:(g)=>{ const s=document.getElementById('s3');
+    s1:(g)=>{
+      const sw=document.getElementById('swarm1');
+      R=99; fillSwarm(sw, 34, false);
       timers.push(setTimeout(()=>{ if(g!==gen)return;
-        countUp(s.querySelector('[data-count="likes"]'),482000,2700,p=>p*p*p,g);
-        countUp(s.querySelector('[data-count="comments"]'),12400,2700,p=>p*p*p,g);
-        countUp(s.querySelector('[data-count="shares"]'),89200,2700,p=>p*p*p,g);
-      },700));
-      timers.push(setTimeout(()=>{ if(g!==gen)return; s.querySelector('.viral').classList.add('blast'); },3500));
+        sw.classList.add('fall');
+        document.getElementById('s1').querySelector('.stagearea').classList.add('quake');
+      },5400));
     },
-    s4:(g)=>scanPct('s4',g),
-    s6:(g)=>scanPct('s6',g)
+    s3:(g)=>{ R=7; fillSwarm(document.getElementById('swarm3'), 14, true); }
   };
   function activate(id){ scenes.forEach(([sid])=>document.getElementById(sid).classList.toggle('on', sid===id)); if(enter[id]) enter[id](gen); }
 
   function resetScenes(){
-    const v=document.getElementById('s3').querySelector('.viral'); v&&v.classList.remove('blast');
-    document.getElementById('s3').querySelectorAll('[data-count]').forEach(e=>e.textContent='0');
-    ['s4','s6'].forEach(id=>{const e=document.getElementById(id).querySelector('[data-scan]'); e&&(e.textContent='0');});
+    const s1=document.getElementById('s1'); s1.querySelector('#swarm1').innerHTML=''; s1.querySelector('#swarm1').classList.remove('fall'); s1.querySelector('.stagearea').classList.remove('quake');
+    document.getElementById('swarm3').innerHTML='';
   }
 
   function play(){
