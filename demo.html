@@ -12,9 +12,10 @@
   --e-over:cubic-bezier(.34,1.56,.64,1); --e-soft:cubic-bezier(.22,1,.36,1);
 }
 *{box-sizing:border-box; margin:0; padding:0}
+html,body{margin:0; padding:0; height:100%; background:transparent; overflow:hidden}
 .film{font-family:"Hanken Grotesk",system-ui,sans-serif; color:var(--ink);
   background:radial-gradient(120% 80% at 68% 22%, #1d1712 0%, #100D0A 58%, #090705 100%);
-  width:100%; position:relative; overflow:hidden; aspect-ratio:16/9; border-radius:14px; border:1px solid var(--line);
+  width:100%; height:100vh; position:relative; overflow:hidden;
   container-type:inline-size; user-select:none}
 .film *{font-family:inherit}
 .mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
@@ -107,10 +108,12 @@
 #s3 .brandmark .wm i{width:15px; height:15px; border-radius:50%; background:var(--accent); box-shadow:0 0 16px var(--accent)}
 #s3 .brandmark .tl{color:var(--muted); font-size:clamp(12px,2.2cqw,17px); margin-top:8px; text-align:center}
 
-.replay{position:absolute; inset:0; z-index:60; display:none; place-items:center; background:rgba(10,8,5,.5); backdrop-filter:blur(2px)}
-.film.ended .replay{display:grid}
-.replay button{font:inherit; font-weight:600; font-size:15px; color:#100D0A; background:var(--accent); border:0; border-radius:30px; padding:12px 22px; cursor:pointer; display:flex; align-items:center; gap:9px; box-shadow:0 10px 30px -8px var(--accent)}
-.replay button:hover{transform:translateY(-1px)}
+.rever{position:absolute; bottom:14px; right:16px; z-index:60; opacity:0; pointer-events:none; transition:opacity .4s ease;
+  font-family:"IBM Plex Mono",monospace; font-size:12px; letter-spacing:.08em; text-transform:uppercase; color:var(--muted);
+  background:rgba(20,16,12,.55); border:1px solid var(--line); border-radius:20px; padding:7px 13px; cursor:pointer;
+  display:flex; align-items:center; gap:7px; backdrop-filter:blur(4px)}
+.film.ended .rever{opacity:1; pointer-events:auto}
+.rever:hover{color:var(--ink); border-color:var(--accent)}
 .startcover{position:absolute; inset:0; z-index:55; display:grid; place-items:center; cursor:pointer; background:radial-gradient(60% 60% at 50% 45%, #1d1712, #090705)}
 .film.playing .startcover, .film.ended .startcover{display:none}
 .startcover .play{width:74px; height:74px; border-radius:50%; background:color-mix(in srgb,var(--accent) 92%, black); display:grid; place-items:center; box-shadow:0 0 0 10px rgba(233,105,74,.14)}
@@ -159,7 +162,7 @@
     <div class="play"><svg width="26" height="26" viewBox="0 0 24 24" fill="#100D0A"><path d="M8 5v14l11-7z"/></svg></div>
     <div class="cta"><b>Latente</b>toque para assistir</div>
   </div>
-  <div class="replay" id="replay"><button id="replayBtn"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 12a9 9 0 109-9M3 12V5m0 7h7"/></svg> Rever</button></div>
+  <button class="rever" id="replayBtn"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 12a9 9 0 109-9M3 12V5m0 7h7"/></svg> rever</button>
 </div>
 
 <script>
