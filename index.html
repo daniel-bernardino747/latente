@@ -1,3 +1,4 @@
+<meta charset="utf-8">
 <title>Latente</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -101,6 +102,9 @@ nav.links a:hover{color:var(--ink)}
   letter-spacing:.1em; text-transform:uppercase; color:#fff; background:color-mix(in srgb,var(--accent) 88%, black); padding:5px 9px; border-radius:20px}
 @keyframes scan{0%{top:-34%}55%{top:100%}100%{top:100%}}
 @media(prefers-reduced-motion:reduce){.lightbox .scan{animation:none; opacity:.25; top:33%}}
+/* hero video */
+.hero-video{position:relative; aspect-ratio:16/9; border-radius:16px; overflow:hidden; border:1px solid var(--line-strong); box-shadow:var(--shadow); background:#100D0A}
+.hero-video iframe{position:absolute; inset:0; width:100%; height:100%; border:0; display:block}
 
 /* ---------- generic section ---------- */
 section{padding:64px 0; position:relative}
@@ -255,11 +259,8 @@ footer .brand{font-size:19px; color:var(--ink)}
         <span><svg class="tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg> Uma assinatura por cliente</span>
       </div>
     </div>
-    <div class="lightbox">
-      <canvas id="heroCanvas" width="640" height="480"></canvas>
-      <div class="scan"></div>
-      <div class="badge">assinatura latente</div>
-      <div class="cap mono">entrega #A12F · Maria S. · Instagram</div>
+    <div class="hero-video">
+      <iframe src="demo.html" title="Vídeo case da Latente"></iframe>
     </div>
   </div>
 </section>
@@ -319,16 +320,10 @@ footer .brand{font-size:19px; color:var(--ink)}
 <section id="demo">
   <div class="wrap">
     <div class="sec-head">
-      <span class="eyebrow">Demonstração</span>
-      <h2>Veja o passo a passo — depois faça você mesmo.</h2>
-      <p>Primeiro, o fluxo completo em 26 segundos. Logo abaixo, o motor de verdade rodando localmente: sua imagem nunca sai deste dispositivo.</p>
+      <span class="eyebrow">Experimente</span>
+      <h2>Sele uma foto e rastreie você mesmo.</h2>
+      <p>O motor de verdade rodando localmente — sua imagem nunca sai deste dispositivo. Sele uma foto, veja que ela fica idêntica, e recupere a assinatura.</p>
     </div>
-
-    <div class="trailer-wrap">
-      <iframe class="trailer" src="demo.html" title="Demonstração animada da Latente" loading="lazy"></iframe>
-    </div>
-    <div class="do-divider"><span>agora experimente você mesmo</span></div>
-
 
     <div class="console">
       <div class="tabs" role="tablist">
@@ -535,7 +530,6 @@ function drawVisibleWatermark(canvas){
   for(let y=-h;y<h;y+=90){for(let x=-w;x<w;x+=280){ctx.fillText('© AMOSTRA', x, y);}}
   ctx.restore();
 }
-paintPhoto(document.getElementById('heroCanvas'),42);
 (function(){const a=document.getElementById('painA'),b=document.getElementById('painB');paintPhoto(a,13);paintPhoto(b,13);drawVisibleWatermark(a);})();
 
 /* ================= WATERMARK ENGINE ================= */
