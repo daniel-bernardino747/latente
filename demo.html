@@ -165,13 +165,9 @@
 .startcover .cta{position:absolute; bottom:12%; text-align:center; color:var(--muted); font-size:14px}
 .startcover .cta b{color:var(--ink); font-family:"Fraunces",serif; font-weight:600; font-size:clamp(16px,3cqw,22px); display:block; margin-bottom:4px}
 
-@media(prefers-reduced-motion:reduce){
-  .scene,.scene *{animation:none !important; transition:none !important}
-  .film .scene.on{opacity:1; visibility:visible}
-  .cap .k, #s1 .l2,#s2 .l2,#s3 .l2,#s4 .l2,#s5 .l2,
-  #s1 .frame,#s2 .buyer,#s3 .viral,#s4 .scanner,#s4 .found,#s4 .pct,#s5 .crashbox,#s5 .xbig,#s5 .alarm,#s5 .sub{opacity:1 !important; transform:none !important; filter:none !important}
-  #s1 .l1,#s2 .l1,#s4 .l1,#s1 .sig,#s3 .streak,#s4 .beam,#s4 .grid,#s5 .flash,#s5 .glitch,#s5 .end{display:none !important}
-}
+/* NOTA: este trailer é motion por natureza — as animações rodam sempre,
+   inclusive quando o sistema pede "movimento reduzido". Por isso NÃO há um
+   bloco @media(prefers-reduced-motion) desligando as animações aqui. */
 </style>
 
 <div class="film" id="film" aria-label="Demonstração animada da Latente">
