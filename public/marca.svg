@@ -1,0 +1,22 @@
+<svg viewBox="0 0 78 78" fill="none" xmlns="http://www.w3.org/2000/svg">
+<style>
+  /* favicon: autocontido, sem currentColor -- aqui nao ha contexto para herdar.
+     Os mesmos tokens do site, resolvidos via prefers-color-scheme. */
+  .i{fill:#191512} .a{fill:#B23A24} .onda rect{fill:#3E7A55}
+  @media (prefers-color-scheme:dark){
+    .i{fill:#ECE6DC} .a{fill:#E9694A} .onda rect{fill:#7FBF97}
+  }
+  .onda rect{
+    opacity:0; transform-box:fill-box; transform-origin:center;
+    animation:onda 3.2s cubic-bezier(.4,0,.25,1) infinite;
+    animation-delay:calc((var(--d) - 2) * .16s);
+  }
+  @keyframes onda{
+    0%{opacity:0;transform:scale(1)}   5%{opacity:1;transform:scale(1.12)}
+    16%{opacity:0;transform:scale(1)}  100%{opacity:0;transform:scale(1)}
+  }
+  @media (prefers-reduced-motion:reduce){.onda{display:none}}
+</style>
+<g><rect x="0.0000" y="0.0000" width="18.5714" height="18.5714" class="i" fill-opacity="0.7"/><rect x="29.7143" y="0.0000" width="18.5714" height="18.5714" class="i" fill-opacity="0.4"/><rect x="59.4286" y="0.0000" width="18.5714" height="18.5714" class="a" fill-opacity="0.2"/><rect x="0.0000" y="29.7143" width="18.5714" height="18.5714" class="a" fill-opacity="1.0"/><rect x="29.7143" y="29.7143" width="18.5714" height="18.5714" class="a" fill-opacity="0.7"/><rect x="59.4286" y="29.7143" width="18.5714" height="18.5714" class="i" fill-opacity="0.4"/><rect x="29.7143" y="59.4286" width="18.5714" height="18.5714" class="i" fill-opacity="1.0"/><rect x="59.4286" y="59.4286" width="18.5714" height="18.5714" class="i" fill-opacity="0.7"/></g>
+<g class="onda"><rect x="0.0000" y="0.0000" width="18.5714" height="18.5714" style="--d:2"/><rect x="29.7143" y="0.0000" width="18.5714" height="18.5714" style="--d:3"/><rect x="59.4286" y="0.0000" width="18.5714" height="18.5714" style="--d:4"/><rect x="0.0000" y="29.7143" width="18.5714" height="18.5714" style="--d:3"/><rect x="29.7143" y="29.7143" width="18.5714" height="18.5714" style="--d:4"/><rect x="59.4286" y="29.7143" width="18.5714" height="18.5714" style="--d:5"/><rect x="29.7143" y="59.4286" width="18.5714" height="18.5714" style="--d:5"/><rect x="59.4286" y="59.4286" width="18.5714" height="18.5714" style="--d:6"/></g>
+</svg>

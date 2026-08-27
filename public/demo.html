@@ -80,7 +80,6 @@ html,body{margin:0; padding:0; height:100%; background:transparent; overflow:hid
 /* ===== Scene 2: A LATENTE RESOLVE ===== */
 #s2 .bridge{display:grid; place-items:center; gap:16px; text-align:center; padding:0 8%}
 #s2 .bwm{font-family:"Fraunces",serif; font-weight:600; font-size:clamp(26px,6cqw,58px); letter-spacing:-.02em; display:flex; align-items:center; gap:12px; opacity:0}
-#s2 .bwm i{width:14px; height:14px; border-radius:50%; background:var(--accent); box-shadow:0 0 18px var(--accent)}
 #s2 .bsub{font-family:"Fraunces",serif; font-weight:500; font-size:clamp(22px,5cqw,46px); line-height:1.08; text-wrap:balance; opacity:0}
 #s2 .bsub em{font-style:italic; color:var(--good)}
 #s2.on .bwm{animation:bridgeIn .9s var(--e-over) .3s both}
@@ -105,7 +104,6 @@ html,body{margin:0; padding:0; height:100%; background:transparent; overflow:hid
 #s3 .brandmark::before{content:""; position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); width:72%; height:42%; background:radial-gradient(60% 60% at 50% 50%, rgba(12,10,7,.92), transparent 72%); z-index:-1}
 #s3.on .brandmark{animation:endIn .9s var(--e-soft) 6.5s both}
 #s3 .brandmark .wm{font-family:"Fraunces",serif; font-weight:600; font-size:clamp(28px,6.5cqw,60px); letter-spacing:-.02em; display:flex; align-items:center; gap:12px}
-#s3 .brandmark .wm i{width:15px; height:15px; border-radius:50%; background:var(--accent); box-shadow:0 0 16px var(--accent)}
 #s3 .brandmark .tl{color:var(--muted); font-size:clamp(12px,2.2cqw,17px); margin-top:8px; text-align:center}
 
 .rever{position:absolute; bottom:14px; right:16px; z-index:60; opacity:0; pointer-events:none; transition:opacity .4s ease;
@@ -118,7 +116,32 @@ html,body{margin:0; padding:0; height:100%; background:transparent; overflow:hid
 .film.playing .startcover, .film.ended .startcover{display:none}
 .startcover .play{width:74px; height:74px; border-radius:50%; background:color-mix(in srgb,var(--accent) 92%, black); display:grid; place-items:center; box-shadow:0 0 0 10px rgba(233,105,74,.14)}
 .startcover .cta{position:absolute; bottom:12%; text-align:center; color:var(--muted); font-size:14px}
-.startcover .cta b{color:var(--ink); font-family:"Fraunces",serif; font-weight:600; font-size:clamp(16px,3cqw,22px); display:block; margin-bottom:4px}
+.startcover .cta b{color:var(--ink); font-family:"Fraunces",serif; font-weight:600; font-size:clamp(16px,3cqw,22px);
+  display:flex; align-items:center; justify-content:center; gap:8px; margin-bottom:4px}
+
+/* ---- a marca: a matriz de pixels do logotipo, com a onda na diagonal ----
+   Mesmo desenho de src/marca.js, montado aqui pelo script do filme.
+   O tamanho vem em em, entao a marca cresce junto com o wordmark ao lado.
+   d = linha + coluna: a antidiagonal. O gatilho e o roteiro -- cada cena
+   acende a onda no seu proprio tempo, como todo o resto do filme. */
+.marca{display:block; flex:none; width:.62em; height:.62em}
+.marca svg{display:block; width:100%; height:100%; overflow:visible}
+.marca .onda rect{fill:var(--good); opacity:0; transform-box:fill-box; transform-origin:center}
+@keyframes ondaUma{
+  0%{opacity:0; transform:scale(1)} 28%{opacity:1; transform:scale(1.12)}
+  100%{opacity:0; transform:scale(1)}}
+@keyframes ondaLoop{
+  0%{opacity:0; transform:scale(1)} 4.5%{opacity:1; transform:scale(1.12)}
+  15%{opacity:0; transform:scale(1)} 100%{opacity:0; transform:scale(1)}}
+/* passo de .16s contra pulso de .55s: ~3 pixels acesos por vez, com rastro */
+#s2.on .marca .onda rect{animation:ondaUma .55s var(--e-soft) calc(1.3s + (var(--d) - 2)*.16s) both}
+/* o cartao final assenta em 7.4s (endIn .9s + 6.5s de espera).
+   Aqui a onda e o ultimo gesto do filme: marca maior, passo mais largo
+   e pulso mais longo que nas outras cenas -- da pra ver pixel a pixel. */
+#s3 .brandmark .marca{width:.82em; height:.82em}
+#s3.on .marca .onda rect{animation:ondaUma .62s var(--e-soft) calc(7.5s + (var(--d) - 2)*.18s) both}
+/* o poster fica em laco: e estado de espera, a onda serve de chamariz */
+#cover .marca .onda rect{animation:ondaLoop 3.6s var(--e-soft) calc((var(--d) - 2)*.16s) infinite}
 </style>
 
 <div class="film" id="film" aria-label="Vídeo case da Latente">
@@ -140,7 +163,7 @@ html,body{margin:0; padding:0; height:100%; background:transparent; overflow:hid
   <!-- S2 A LATENTE RESOLVE -->
   <div class="scene" id="s2">
     <div class="stagearea"><div class="bridge">
-      <div class="bwm serif"><i></i>Latente</div>
+      <div class="bwm serif"><span data-marca></span>Latente</div>
       <div class="bsub">Com a Latente, <em>isso se resolve</em>.</div>
     </div></div>
   </div>
@@ -155,12 +178,12 @@ html,body{margin:0; padding:0; height:100%; background:transparent; overflow:hid
       <h2 class="l1">Cada foto sai com a sua assinatura invisível.</h2>
       <h2 class="l2">Mesmo que viralize, <em>seu controle está seguro</em>.</h2>
     </div></div>
-    <div class="brandmark"><div><div class="wm serif"><i></i>Latente</div><div class="tl">Sua assinatura vive dentro da foto.</div></div></div>
+    <div class="brandmark"><div><div class="wm serif"><span data-marca></span>Latente</div><div class="tl">Sua assinatura vive dentro da foto.</div></div></div>
   </div>
 
   <div class="startcover" id="cover">
     <div class="play"><svg width="26" height="26" viewBox="0 0 24 24" fill="#100D0A"><path d="M8 5v14l11-7z"/></svg></div>
-    <div class="cta"><b>Latente</b>toque para assistir</div>
+    <div class="cta"><b><span data-marca></span>Latente</b>toque para assistir</div>
   </div>
   <button class="rever" id="replayBtn"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 12a9 9 0 109-9M3 12V5m0 7h7"/></svg> rever</button>
 </div>
@@ -168,6 +191,24 @@ html,body{margin:0; padding:0; height:100%; background:transparent; overflow:hid
 <script>
 (function(){
   const film=document.getElementById('film');
+
+  /* a marca: 8 pixels (a celula [0,2] e vazia de proposito) + a onda por cima.
+     A onda so acende uma camada -- os pixels de baixo nunca mudam de cor. */
+  (function(){
+    const P=29.7143, L=18.5714;
+    const PIX=[[0,0,'cc',.7],[1,0,'cc',.4],[2,0,'ac',.2],
+               [0,1,'ac', 1],[1,1,'ac',.7],[2,1,'cc',.4],
+                             [1,2,'cc', 1],[2,2,'cc',.7]];
+    const r=(c,l,e)=>`<rect x="${(c*P).toFixed(4)}" y="${(l*P).toFixed(4)}" width="${L}" height="${L}" ${e}/>`;
+    const svg='<svg viewBox="0 0 78 78" fill="none" aria-hidden="true" focusable="false"><g>'
+      + PIX.map(([c,l,k,o])=>r(c,l,`style="fill:${k==='ac'?'var(--accent)':'currentColor'}" fill-opacity="${o}"`)).join('')
+      + '</g><g class="onda">'
+      + PIX.map(([c,l])=>r(c,l,`style="--d:${c+l+2}"`)).join('')
+      + '</g></svg>';
+    document.querySelectorAll('[data-marca]').forEach(el=>{
+      el.classList.add('marca'); el.innerHTML=svg;
+    });
+  })();
   function paintPhoto(canvas,seed){
     const ctx=canvas.getContext('2d'),w=canvas.width,h=canvas.height; let s=seed||7;
     const rnd=()=>{s=(s*1103515245+12345)&0x7fffffff;return s/0x7fffffff;};
