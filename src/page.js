@@ -58,14 +58,114 @@ function paintPhoto(canvas, seed){
   for(let i=0;i<d.length;i+=4){const n=(rnd()-.5)*16; d[i]+=n; d[i+1]+=n; d[i+2]+=n;}
   ctx.putImageData(img,0,0);
 }
-function drawVisibleWatermark(canvas){
-  const ctx=canvas.getContext('2d'), w=canvas.width, h=canvas.height;
-  ctx.save(); ctx.globalAlpha=.5; ctx.translate(w/2,h/2); ctx.rotate(-Math.PI/7);
-  ctx.font='bold 46px "Hanken Grotesk", sans-serif'; ctx.fillStyle='#fff'; ctx.textAlign='center';
-  for(let y=-h;y<h;y+=90){for(let x=-w;x<w;x+=280){ctx.fillText('© AMOSTRA', x, y);}}
-  ctx.restore();
-}
-(function(){const a=document.getElementById('painA'),b=document.getElementById('painB');paintPhoto(a,13);paintPhoto(b,13);drawVisibleWatermark(a);})();
+/* ===== PAIN: a mesma foto duas vezes. A esquerda ganha uma camada por cima;
+   a direita recebe o selo, que entra e some. Passar o mouse raspa uma e revela a outra. ===== */
+(function(){
+  const A=document.getElementById('painA'), B=document.getElementById('painB');
+  if(!A||!B) return;
+  const MOV=document.documentElement.classList.contains('scrub');
+  const ax=A.getContext('2d'), bx=B.getContext('2d'), W=A.width, H=A.height;
+  const ease=k=>1-Math.pow(1-k,3);
+
+  paintPhoto(A,13); paintPhoto(B,13);
+  const keep=c=>{const o=document.createElement('canvas');o.width=c.width;o.height=c.height;
+                 o.getContext('2d').drawImage(c,0,0); return o;};
+  const cleanA=keep(A), cleanB=keep(B);
+
+  /* a marca d'agua mora numa camada propria: e o que permite raspa-la */
+  const layer=document.createElement('canvas'); layer.width=W; layer.height=H;
+  const lx=layer.getContext('2d');
+  const TILES=[];
+  for(let y=-H;y<H;y+=90) for(let x=-W;x<W;x+=280){
+    const r=Math.sin(TILES.length*12.9898)*43758.5453;
+    TILES.push({x,y,r:r-Math.floor(r)});
+  }
+
+  /* os pontos como padrao: um arco por celula, nao milhares por quadro */
+  const cell=document.createElement('canvas'); cell.width=cell.height=11;
+  const cc=cell.getContext('2d'); cc.fillStyle='rgba(127,191,151,.95)';
+  cc.beginPath(); cc.arc(5.5,5.5,1.3,0,7); cc.fill();
+  const dots=bx.createPattern(cell,'repeat');
+
+  const erase=(c,x,y,r)=>{ c.save(); c.globalCompositeOperation='destination-out';
+    const g=c.createRadialGradient(x,y,0,x,y,r);
+    g.addColorStop(0,'#000'); g.addColorStop(.72,'rgba(0,0,0,.97)'); g.addColorStop(1,'rgba(0,0,0,0)');
+    c.fillStyle=g; c.fillRect(0,0,W,H); c.restore(); };
+
+  /* p: o quanto a camada ja assentou. hole: por onde o cursor esta raspando */
+  function paintA(p,hole){
+    lx.clearRect(0,0,W,H);
+    lx.save(); lx.translate(W/2,H/2); lx.rotate(-Math.PI/7);
+    lx.font='bold 46px "Hanken Grotesk", sans-serif'; lx.fillStyle='#fff'; lx.textAlign='center';
+    TILES.forEach(t=>{
+      const d=(p-t.r*.42)/.58; if(d<=0) return;
+      const e=ease(Math.min(1,d));
+      lx.save(); lx.globalAlpha=.5*e;
+      lx.translate(t.x, t.y+(1-e)*38*(t.r>.5?1:-1));
+      lx.rotate((1-e)*(t.r-.5)*.55);
+      lx.fillText('© AMOSTRA',0,0); lx.restore();
+    });
+    lx.restore();
+    if(hole) erase(lx,hole.x,hole.y,hole.r);
+    ax.drawImage(cleanA,0,0); ax.drawImage(layer,0,0);
+  }
+
+  /* band: a varredura descendo, e que nao deixa marca. hole: o selo revelado sob o cursor */
+  function paintB(band,hole){
+    bx.drawImage(cleanB,0,0);
+    const strip=(y0,y1,a)=>{ bx.save(); bx.beginPath(); bx.rect(0,y0,W,y1-y0); bx.clip();
+      bx.globalAlpha=a; bx.fillStyle=dots; bx.fillRect(0,0,W,H); bx.restore(); };
+    if(band!=null){
+      const bh=H*.34, top=-bh+band*(H+bh), n=12;
+      for(let i=0;i<n;i++){
+        const a=Math.sin((i+.5)/n*Math.PI);
+        strip(top+bh*i/n, top+bh*(i+1)/n, .92*a);
+      }
+    }
+    if(hole){
+      bx.save(); bx.beginPath(); bx.arc(hole.x,hole.y,hole.r,0,7); bx.clip();
+      bx.globalAlpha=.88; bx.fillStyle=dots; bx.fillRect(0,0,W,H); bx.restore();
+    }
+  }
+
+  let pA=MOV?0:1, holeA=null, holeB=null, bandT=null, raf=0;
+  const IN=900, LAG=200, RAD=150;
+  let t0=0;
+
+  const render=now=>{
+    raf=0;
+    if(t0){
+      const e=now-t0;
+      if(MOV && e<IN) pA=e/IN; else pA=1;
+      bandT = (MOV && e>LAG && e<LAG+IN) ? (e-LAG)/IN : null;
+      if(e<LAG+IN+40) raf=requestAnimationFrame(render); else t0=0;
+    }
+    paintA(pA,holeA); paintB(bandT,holeB);
+  };
+  const kick=()=>{ if(!raf) raf=requestAnimationFrame(render); };
+
+  paintA(pA,null); paintB(null,null);
+
+  /* dispara quando a dupla entra na tela: uma coisa se poe, a outra se dissolve */
+  const cmp=A.closest('.compare');
+  if(MOV && cmp && 'IntersectionObserver' in window){
+    const io=new IntersectionObserver(es=>{
+      if(es[0].isIntersecting){ t0=performance.now(); kick(); io.disconnect(); }
+    },{threshold:.3});
+    io.observe(cmp);
+  }
+
+  /* raspar a marca / revelar o selo */
+  const track=(cv,set)=>{
+    cv.addEventListener('mousemove',e=>{
+      const r=cv.getBoundingClientRect();
+      set({x:(e.clientX-r.left)*W/r.width, y:(e.clientY-r.top)*H/r.height, r:RAD});
+      kick();
+    });
+    cv.addEventListener('mouseleave',()=>{ set(null); kick(); });
+  };
+  track(A,v=>holeA=v); track(B,v=>holeB=v);
+})();
 
 /* Hero: o scanner. Percorre a figura sozinho; sob o mouse, obedece ao mouse;
    parado, volta ao passeio pelo ponto mais proximo. */
@@ -266,15 +366,32 @@ document.getElementById('sealBtn').onclick=()=>{
   document.getElementById('oDelta').textContent='≤ '+maxd+' nível · imperceptível';
   document.getElementById('sealOut').style.display='block';
   document.getElementById('sealActions').style.display='flex';
+  resetDiff();
   toast('Imagem selada como '+sealedId);
 };
 
-document.getElementById('diffBtn').onclick=()=>{
+/* o mesmo botao leva e traz: assinatura amplificada <-> foto selada */
+const diffBtn=document.getElementById('diffBtn');
+const DIFF_VER='Ver a assinatura (diferença ×60)', DIFF_VOLTAR='Ver a foto selada';
+let diffOn=false;
+function setDiff(on){
+  diffOn=on;
+  diffBtn.textContent = on ? DIFF_VOLTAR : DIFF_VER;
+  diffBtn.setAttribute('aria-pressed', on?'true':'false');
+}
+function resetDiff(){ setDiff(false); }
+diffBtn.setAttribute('aria-pressed','false');
+diffBtn.onclick=()=>{
   if(!sealedData||!sealOriginal)return;
+  if(diffOn){
+    drawTo(sealStage,sealedData,'selada · idêntica');
+    setDiff(false); toast('De volta à foto selada.');
+    return;
+  }
   const w=sealedData.width,h=sealedData.height,out=new ImageData(w,h);
   for(let i=0;i<out.data.length;i+=4){for(let k=0;k<3;k++){const dd=Math.abs(sealedData.data[i+k]-sealOriginal.data[i+k])*60;out.data[i+k]=Math.min(255,dd);}out.data[i+3]=255;}
   drawTo(sealStage,out,'assinatura revelada ×60');
-  toast('Esta é a marca invisível, amplificada 60×.');
+  setDiff(true); toast('Esta é a marca invisível, amplificada 60×.');
 };
 document.getElementById('toTrace').onclick=()=>{
   if(!sealedData)return;

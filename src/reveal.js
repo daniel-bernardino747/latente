@@ -1,6 +1,7 @@
 /* ================= MOTION ================= */
 (function(){
-  const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  /* mesma chave do resto do site: segue o sistema, mas ?motion= do usuario tem prioridade */
+  const RM = !document.documentElement.classList.contains('scrub');
   const D0=.12, STEP=.045;              /* ritmo da headline */
 
   /* palavras sobem de dentro da mascara; <em data-develop> revela letra a letra */

@@ -333,7 +333,10 @@ section{padding:64px 0; position:relative}
 /* pain compare */
 .compare{display:grid; grid-template-columns:1fr 1fr; gap:24px; margin-top:40px}
 .frame{border:1px solid var(--line-strong); border-radius:14px; overflow:hidden; background:var(--surface); box-shadow:var(--shadow)}
-.frame canvas{display:block; width:100%; aspect-ratio:3/2}
+.frame canvas{display:block; width:100%; aspect-ratio:3/2; cursor:crosshair}
+/* a moldura reage ao passar o mouse: ha algo a fazer aqui */
+.frame{transition:border-color .25s ease}
+.compare .frame:hover{border-color:color-mix(in srgb,var(--accent) 34%, var(--line-strong))}
 .frame .lab{padding:14px 16px; display:flex; align-items:center; justify-content:space-between; gap:10px; border-top:1px solid var(--line)}
 .frame .lab b{font-family:"Fraunces",serif; font-weight:600; font-size:16px}
 .frame .lab span{font-size:13px; color:var(--muted)}
