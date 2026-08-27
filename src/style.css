@@ -129,34 +129,87 @@ header.bar.on-hero .iconbtn:hover{background:rgba(237,230,218,.09); border-color
 .hero{
   --h-bg:#100C08; --h-ink:#EDE6DA; --h-dim:#8C857A; --h-line:rgba(237,230,218,.14);
   --rail:168px; --pad:30px; --gcol:36px; --barh:64px;
+  --halo-x:66%;
   position:relative; overflow:hidden; display:flex;
   margin-top:calc(var(--barh) * -1); min-height:calc(100svh + var(--barh));
-  background:var(--h-bg); color:var(--h-ink);
+  color:var(--h-ink);
+  /* um foco de estudio atras da figura + vinheta nas quinas */
+  background:
+    radial-gradient(58% 62% at var(--halo-x) 40%, rgba(237,230,218,.10) 0%, rgba(237,230,218,.035) 42%, transparent 74%),
+    radial-gradient(120% 92% at 50% 46%, transparent 46%, rgba(0,0,0,.45) 100%),
+    var(--h-bg);
 }
-/* a foto sangra do topo ao fim numa coluna central */
-.hero-photo{position:absolute; top:0; bottom:0; left:50%; transform:translateX(-50%);
-  width:min(54vw,780px); z-index:0;
-  -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 17%,#000 83%,transparent 100%);
-          mask-image:linear-gradient(90deg,transparent 0,#000 17%,#000 83%,transparent 100%)}
-.hero-photo #heroBg{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:50% 42%; display:block;
-  transform:scale(1.07); filter:blur(12px) saturate(.55) contrast(.9);
+/* a figura recortada fica de pe a direita, sangrando pela base */
+.hero-photo{--fig:url("/images/noiva-campo-recorte.webp");
+  /* --fig-cx e o centro da figura na largura da tela; a caixa transborda pela base */
+  --fig-cx:65%; --fig-w:min(78vw,1406px); --fig-h:248%; --fig-b:-148%;
+  --lens:150px;
+  position:absolute; inset:0; z-index:0; overflow:hidden}
+.hero-photo picture{display:contents}
+/* a foto e a camada de efeitos ocupam exatamente a mesma caixa: a mascara casa com a imagem */
+.hero-photo #heroBg,
+.hero-photo .photo-fx{position:absolute; right:auto; top:auto;
+  left:var(--fig-cx); margin-left:calc(var(--fig-w) / -2); width:var(--fig-w);
+  bottom:var(--fig-b); height:var(--fig-h)}
+.hero-photo #heroBg{display:block; object-fit:contain; object-position:50% 100%;
+  /* na camara escura ela e presenca, nao assunto: o texto claro passa por cima */
+  filter:blur(11px) saturate(.42) brightness(.5) contrast(1.04);
+  transform:scale(1.04) translateY(10px); transform-origin:50% 100%;
   transition:transform 2.4s var(--e-rise) .1s, filter 2.1s var(--e-rise) .25s}
-.hero-photo.developed #heroBg{transform:none; filter:none}
+.hero-photo.developed #heroBg{transform:none;
+  filter:blur(0) saturate(.62) brightness(.66) contrast(1.04)}
+/* dissolve o topo do veu e apaga a base antes que o corte da saia apareca */
 .hero-photo .photo-scrim{position:absolute; inset:0; z-index:4; pointer-events:none;
-  background:linear-gradient(180deg, var(--h-bg) 0%, transparent 20%, transparent 58%, color-mix(in srgb,var(--h-bg) 88%, transparent) 100%)}
-.hero-photo .scanband{position:absolute; top:-34%; left:0; right:0; height:34%; z-index:2; pointer-events:none;
+  background:linear-gradient(180deg, var(--h-bg) 0%, color-mix(in srgb,var(--h-bg) 52%, transparent) 12%,
+    transparent 30%, transparent 60%, color-mix(in srgb,var(--h-bg) 74%, transparent) 86%, var(--h-bg) 100%)}
+/* tudo aqui dentro so aparece onde a figura existe */
+.hero-photo .photo-fx{z-index:2; pointer-events:none;
+  -webkit-mask:var(--fig) 50% 100%/contain no-repeat; mask:var(--fig) 50% 100%/contain no-repeat}
+.hero-photo .scanband{position:absolute; top:-34%; left:0; right:0; height:34%; pointer-events:none;
   background-image:radial-gradient(circle, rgba(127,191,151,.9) 0 1.3px, transparent 1.7px); background-size:11px 11px;
   -webkit-mask-image:linear-gradient(to bottom, transparent, #000 42%, #000 58%, transparent);
           mask-image:linear-gradient(to bottom, transparent, #000 42%, #000 58%, transparent);
   animation:scandown 2.7s cubic-bezier(.5,0,.3,1) .1s 1 both}
 @keyframes scandown{0%{top:-34%; opacity:0}7%{opacity:1}86%{top:100%; opacity:1}100%{top:100%; opacity:0}}
-.hero-photo .hoverdots{position:absolute; inset:0; z-index:3; opacity:0; transition:opacity .35s ease; pointer-events:none;
+/* ---- o scanner: so acende sobre os pixels dela ---- */
+/* a mesma foto, revelada sob a lente */
+.hero-photo .fx-lens{position:absolute; inset:0; opacity:0; transition:opacity .3s ease;
+  background:var(--fig) 50% 100%/contain no-repeat;
+  filter:saturate(.78) brightness(1.34) contrast(1.06);
+  -webkit-mask-image:var(--lens-mask); mask-image:var(--lens-mask)}
+/* as linhas do sensor correndo dentro do circulo */
+.hero-photo .scanlines{position:absolute; inset:0; opacity:0; transition:opacity .3s ease;
+  background:repeating-linear-gradient(0deg, rgba(127,191,151,.42) 0 1px, transparent 1px 5px);
+  -webkit-mask-image:var(--lens-mask); mask-image:var(--lens-mask);
+  animation:sensorlines 1.1s linear infinite}
+@keyframes sensorlines{to{background-position:0 5px}}
+.hero-photo .hoverdots{position:absolute; inset:0; opacity:0; transition:opacity .35s ease; pointer-events:none;
   background-image:radial-gradient(circle, rgba(127,191,151,.95) 0 1.3px, transparent 1.7px); background-size:11px 11px;
-  -webkit-mask-image:radial-gradient(circle 150px at var(--mx,60%) var(--my,50%), #000 0%, transparent 72%);
-          mask-image:radial-gradient(circle 150px at var(--mx,60%) var(--my,50%), #000 0%, transparent 72%)}
-.hero:hover .hoverdots{opacity:1}
+  -webkit-mask-image:var(--lens-mask); mask-image:var(--lens-mask)}
+.hero-photo{--lens-mask:radial-gradient(circle var(--lens) at var(--mx,-999px) var(--my,-999px), #000 34%, transparent 74%)}
+.hero-photo.scanning .fx-lens,
+.hero-photo.scanning .scanlines,
+.hero-photo.scanning .hoverdots{opacity:1}
+/* o instrumento: anel e mira seguindo o cursor */
+.hero-photo .reticle{position:absolute; z-index:5; pointer-events:none; opacity:0;
+  left:var(--rx,-999px); top:var(--ry,-999px);
+  width:calc(var(--lens)*1.5); height:calc(var(--lens)*1.5);
+  margin:calc(var(--lens)*-.75) 0 0 calc(var(--lens)*-.75);
+  border:1px solid rgba(127,191,151,.42); border-radius:50%;
+  box-shadow:0 0 34px rgba(127,191,151,.12);
+  transition:opacity .25s ease}
+.hero-photo .reticle::before,.hero-photo .reticle::after{content:""; position:absolute;
+  background:rgba(127,191,151,.55)}
+.hero-photo .reticle::before{left:50%; top:-7px; bottom:-7px; width:1px; margin-left:-.5px;
+  -webkit-mask-image:linear-gradient(#000 0 9px,transparent 9px calc(100% - 9px),#000 calc(100% - 9px) 100%);
+          mask-image:linear-gradient(#000 0 9px,transparent 9px calc(100% - 9px),#000 calc(100% - 9px) 100%)}
+.hero-photo .reticle::after{top:50%; left:-7px; right:-7px; height:1px; margin-top:-.5px;
+  -webkit-mask-image:linear-gradient(90deg,#000 0 9px,transparent 9px calc(100% - 9px),#000 calc(100% - 9px) 100%);
+          mask-image:linear-gradient(90deg,#000 0 9px,transparent 9px calc(100% - 9px),#000 calc(100% - 9px) 100%)}
+.hero-photo.scanning .reticle{opacity:1}
 @media(prefers-reduced-motion:reduce){
-  .hero-photo #heroBg{transform:none; filter:none; transition:none}
+  .hero-photo .scanlines{animation:none}
+  .hero-photo #heroBg{transform:none; filter:saturate(.62) brightness(.66) contrast(1.04); transition:none}
   .hero-photo .scanband{animation:none; opacity:.26; top:33%}}
 
 /* a grade do hero */
@@ -173,8 +226,8 @@ header.bar.on-hero .iconbtn:hover{background:rgba(237,230,218,.09); border-color
 .mk.m1{grid-area:m1} .mk.m2{grid-area:m2; align-self:center} .mk.m3{grid-area:m3; align-self:end}
 
 /* manchete */
-.z-head{grid-area:head; justify-self:center; max-width:20ch; padding-top:4px}
-.hero h1{font-size:clamp(30px,3.5vw,56px); letter-spacing:-.022em; line-height:1.04}
+.z-head{grid-area:head; justify-self:start; padding-top:4px}
+.hero h1{font-size:clamp(26px,2.3vw,38px); letter-spacing:-.015em; line-height:1.16; max-width:19ch}
 .hero h1 em{font-style:italic; color:var(--accent)}
 .hero h1 .pt{color:var(--accent); font-weight:inherit; font-style:normal}
 
@@ -245,8 +298,9 @@ header.bar.on-hero .iconbtn:hover{background:rgba(237,230,218,.09); border-color
   .hero-grid{grid-template-columns:minmax(0,1fr); grid-template-rows:auto;
     grid-template-areas:"head" "mark" "copy" "reel" "stat"; gap:30px 0}
   .hero-grid::before,.hero .mk{display:none}
-  .hero-photo{width:100%; -webkit-mask-image:none; mask-image:none}
-  .hero-photo .photo-scrim{background:linear-gradient(180deg, var(--h-bg) 0%, rgba(16,12,8,.62) 34%, rgba(16,12,8,.72) 66%, var(--h-bg) 96%)}
+  .hero-photo{--fig-cx:50%; --fig-w:100%; --fig-h:104%; --fig-b:-6%}
+  .hero-photo #heroBg{opacity:.72}
+  .hero-photo .photo-scrim{background:linear-gradient(180deg, var(--h-bg) 0%, rgba(16,12,8,.62) 30%, rgba(16,12,8,.74) 64%, var(--h-bg) 97%)}
   .z-head{justify-self:start; max-width:100%}
   .z-stat{justify-self:start; text-align:left}
   .wordmark{white-space:normal; font-size:clamp(44px,13vw,104px)}

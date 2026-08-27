@@ -67,34 +67,126 @@ function drawVisibleWatermark(canvas){
 }
 (function(){const a=document.getElementById('painA'),b=document.getElementById('painB');paintPhoto(a,13);paintPhoto(b,13);drawVisibleWatermark(a);})();
 
-/* Hero: foto realista (golden hour) desenhada em canvas */
-function paintReal(canvas){
-  const ctx=canvas.getContext('2d'), w=canvas.width, h=canvas.height; let s=20250825;
-  const rnd=()=>{s=(s*1103515245+12345)&0x7fffffff; return s/0x7fffffff;};
-  const sky=ctx.createLinearGradient(0,0,0,h*0.82);
-  sky.addColorStop(0,'#182838'); sky.addColorStop(.42,'#41465b'); sky.addColorStop(.72,'#b3684c'); sky.addColorStop(1,'#e9a765');
-  ctx.fillStyle=sky; ctx.fillRect(0,0,w,h);
-  const sx=w*.66, sy=h*.5, sun=ctx.createRadialGradient(sx,sy,10,sx,sy,w*.42);
-  sun.addColorStop(0,'rgba(255,241,208,.95)'); sun.addColorStop(.25,'rgba(255,214,150,.5)'); sun.addColorStop(1,'rgba(255,214,150,0)');
-  ctx.fillStyle=sun; ctx.fillRect(0,0,w,h);
-  for(let i=0;i<8;i++){const cx=rnd()*w, cy=h*(.1+rnd()*.3), cw=w*(.16+rnd()*.28);
-    const cg=ctx.createRadialGradient(cx,cy,0,cx,cy,cw); cg.addColorStop(0,`rgba(255,226,196,${.05+rnd()*.06})`); cg.addColorStop(1,'rgba(255,226,196,0)');
-    ctx.save(); ctx.translate(cx,cy); ctx.scale(1,.16); ctx.fillStyle=cg; ctx.beginPath(); ctx.arc(0,0,cw,0,7); ctx.fill(); ctx.restore();}
-  const ridge=(baseY,amp,col,rough)=>{const ph=rnd()*10; ctx.beginPath(); ctx.moveTo(0,h); ctx.lineTo(0,baseY);
-    for(let x=0;x<=w;x+=8){const y=baseY+Math.sin(x*rough+ph)*amp+Math.sin(x*rough*2.7)*amp*.35+(rnd()-.5)*amp*.12; ctx.lineTo(x,y);}
-    ctx.lineTo(w,h); ctx.closePath(); ctx.fillStyle=col; ctx.fill();};
-  ridge(h*.60,26,'rgba(120,105,120,.55)',.006); ridge(h*.66,30,'rgba(86,74,92,.7)',.008);
-  ridge(h*.72,34,'rgba(54,46,60,.82)',.010); ridge(h*.80,40,'rgba(30,26,34,.92)',.013); ridge(h*.90,30,'rgba(15,13,19,1)',.017);
-  const im=ctx.getImageData(0,0,w,h), d=im.data; for(let i=0;i<d.length;i+=4){const n=(rnd()-.5)*16; d[i]+=n; d[i+1]+=n; d[i+2]+=n;} ctx.putImageData(im,0,0);
-  const vg=ctx.createRadialGradient(w*.56,h*.5,h*.34,w*.56,h*.5,w*.95); vg.addColorStop(0,'rgba(0,0,0,0)'); vg.addColorStop(1,'rgba(0,0,0,.3)');
-  ctx.fillStyle=vg; ctx.fillRect(0,0,w,h);
-}
+/* Hero: o scanner. Percorre a figura sozinho; sob o mouse, obedece ao mouse;
+   parado, volta ao passeio pelo ponto mais proximo. */
 (function(){
-  const bg=document.getElementById('heroBg'); if(bg) paintReal(bg);
-  const hp=document.getElementById('heroPhoto'), hd=hp&&hp.querySelector('.hoverdots');
-  if(hp&&hd){ hp.addEventListener('mousemove',e=>{ const r=hd.getBoundingClientRect();
-    hd.style.setProperty('--mx', ((e.clientX-r.left)/r.width*100)+'%');
-    hd.style.setProperty('--my', ((e.clientY-r.top)/r.height*100)+'%'); }); }
+  const hero=document.querySelector('.hero'), hp=document.getElementById('heroPhoto');
+  const fx=hp&&hp.querySelector('.photo-fx'), img=document.getElementById('heroBg');
+  if(!hero||!hp||!fx||!img) return;
+  /* .scrub e quem manda: segue o sistema, mas ?motion=1 do usuario tem prioridade */
+  const MOV=document.documentElement.classList.contains('scrub');
+
+  /* as paradas, em fracao da figura recortada */
+  const TOUR=[
+    {x:.46, y:.060, hold: 520},   // alto da cabeca
+    {x:.51, y:.095, hold: 520},   // coque
+    {x:.37, y:.110, hold: 950},   // rosto
+    {x:.49, y:.180, hold: 520},   // ombro
+    {x:.41, y:.240, hold: 640},   // peito
+    {x:.19, y:.300, hold:1150}    // buque
+  ];
+  const TRAVEL=1150, BLEND=900, IDLE=1600;
+  const seg=TOUR.map(p=>p.hold+TRAVEL), cycle=seg.reduce((a,b)=>a+b,0);
+  const startOf=i=>seg.slice(0,i).reduce((a,b)=>a+b,0);
+  const ease=k=>k<.5 ? 4*k*k*k : 1-Math.pow(-2*k+2,3)/2;
+
+  const tourPos=t=>{
+    t=((t%cycle)+cycle)%cycle;
+    for(let i=0;i<TOUR.length;i++){
+      if(t<TOUR[i].hold) return TOUR[i];
+      t-=TOUR[i].hold;
+      if(t<TRAVEL){
+        const a=TOUR[i], b=TOUR[(i+1)%TOUR.length], k=ease(t/TRAVEL);
+        return {x:a.x+(b.x-a.x)*k, y:a.y+(b.y-a.y)*k};
+      }
+      t-=TRAVEL;
+    }
+    return TOUR[0];
+  };
+
+  /* copia minuscula da figura, so para consultar o alfa sob o cursor */
+  let hit=null;
+  const buildHit=()=>{
+    if(!img.naturalWidth) return;
+    const w=160, h=Math.round(w*img.naturalHeight/img.naturalWidth);
+    const c=document.createElement('canvas'); c.width=w; c.height=h;
+    const cx=c.getContext('2d',{willReadFrequently:true});
+    cx.drawImage(img,0,0,w,h);
+    try{ hit={w,h,d:cx.getImageData(0,0,w,h).data}; }catch(e){ hit=null; }
+  };
+  img.complete ? buildHit() : img.addEventListener('load',buildHit,{once:true});
+
+  /* onde a figura de fato cai dentro do .photo-fx (contain, ancorado em 50% 100%) */
+  const frame=()=>{
+    const r=fx.getBoundingClientRect();
+    const s=Math.min(r.width/img.naturalWidth, r.height/img.naturalHeight);
+    const w=img.naturalWidth*s, h=img.naturalHeight*s;
+    return {r, ox:(r.width-w)/2, oy:r.height-h, w, h};
+  };
+
+  let mode=MOV?'auto':'still', live=false, run=0, idle=0, tourOff=0;
+  let cur={x:TOUR[0].x, y:TOUR[0].y}, from=null, to=null, t0=0, backTo=0;
+
+  const tick=()=>{ if(!run && live && mode!=='still' && mode!=='mouse') run=requestAnimationFrame(draw); };
+
+  const toAuto=()=>{
+    /* sem movimento permitido o scanner nao passeia: descansa no rosto */
+    if(!MOV){ mode='still'; cur={x:TOUR[2].x,y:TOUR[2].y}; place(cur); return; }
+    let k=0, best=Infinity;
+    TOUR.forEach((p,i)=>{ const d=(p.x-cur.x)**2+(p.y-cur.y)**2; if(d<best){best=d;k=i;} });
+    from={...cur}; to=TOUR[k]; backTo=k; t0=performance.now(); mode='blend'; tick();
+  };
+
+  function place(p){
+    const f=frame(), bx=f.ox+p.x*f.w, by=f.oy+p.y*f.h, hr=hp.getBoundingClientRect();
+    hp.classList.add('scanning');
+    hp.style.setProperty('--mx', bx+'px');
+    hp.style.setProperty('--my', by+'px');
+    hp.style.setProperty('--rx', (f.r.left-hr.left+bx)+'px');
+    hp.style.setProperty('--ry', (f.r.top -hr.top +by)+'px');
+  }
+
+  function draw(now){
+    run=0;
+    if(mode==='blend'){
+      const k=Math.min(1,(now-t0)/BLEND), e=ease(k);
+      cur={x:from.x+(to.x-from.x)*e, y:from.y+(to.y-from.y)*e};
+      if(k>=1){ mode='auto'; tourOff=now-startOf(backTo); }
+    } else if(mode==='auto'){
+      cur=tourPos(now-tourOff);
+    } else return;
+    place(cur); tick();
+  }
+
+  /* parado, ainda assim marcado: o scanner fica no rosto */
+  function rest(){ cur={x:TOUR[2].x, y:TOUR[2].y}; place(cur); }
+
+  hero.addEventListener('mousemove',e=>{
+    const f=frame();
+    const x=e.clientX-f.r.left-f.ox, y=e.clientY-f.r.top-f.oy;
+    let on = x>=0 && y>=0 && x<f.w && y<f.h;
+    if(on && hit){
+      const i=(Math.floor(y/f.h*hit.h) * hit.w + Math.floor(x/f.w*hit.w))*4+3;
+      on = hit.d[i]>40;
+    }
+    if(!on) return;                       /* fora dela, o passeio segue sozinho */
+    mode='mouse'; if(run){cancelAnimationFrame(run); run=0;}
+    cur={x:x/f.w, y:y/f.h}; place(cur);
+    clearTimeout(idle); idle=setTimeout(toAuto,IDLE);
+  });
+  hero.addEventListener('mouseleave',()=>{ clearTimeout(idle); if(mode==='mouse') toAuto(); });
+
+  /* so gasta quadro com o hero na tela e a aba a vista */
+  const setLive=v=>{
+    if(v===live) return; live=v;
+    if(v){ mode==='still' ? rest() : tick(); }
+    else if(run){ cancelAnimationFrame(run); run=0; }
+  };
+  if('IntersectionObserver' in window){
+    new IntersectionObserver(es=>setLive(es[0].isIntersecting && !document.hidden),{threshold:0}).observe(hero);
+  } else setLive(true);
+  document.addEventListener('visibilitychange',()=>{ if(document.hidden) setLive(false);
+    else if(hero.getBoundingClientRect().bottom>0) setLive(true); });
 })();
 
 /* ================= WATERMARK ENGINE ================= */

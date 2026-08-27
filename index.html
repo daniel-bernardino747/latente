@@ -45,9 +45,18 @@
 <!-- ============ HERO ============ -->
 <section class="hero">
   <div class="hero-photo" id="heroPhoto">
-    <canvas id="heroBg" width="1100" height="1500"></canvas>
-    <div class="scanband"></div>
-    <div class="hoverdots"></div>
+    <picture>
+      <source srcset="/images/noiva-campo-recorte.webp" type="image/webp">
+      <img id="heroBg" src="/images/noiva-campo-recorte.png" alt="" aria-hidden="true" decoding="async" fetchpriority="high">
+    </picture>
+    <!-- a varredura e os pontos so acendem sobre a silhueta: a mascara e a propria foto -->
+    <div class="photo-fx">
+      <div class="fx-lens"></div>
+      <div class="scanlines"></div>
+      <div class="scanband"></div>
+      <div class="hoverdots"></div>
+    </div>
+    <div class="reticle" aria-hidden="true"></div>
     <div class="photo-scrim"></div>
   </div>
 
