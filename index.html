@@ -1,312 +1,118 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
 <meta charset="utf-8">
 <title>Latente</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Hanken+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
-<style>
-:root{
-  --bg:#EAE7E0; --surface:#F6F4EF; --surface-2:#EFECE4;
-  --ink:#191512; --muted:#6C665E; --faint:#918A80;
-  --accent:#B23A24; --accent-ink:#F6F4EF;
-  --silver:#7E838A; --line:#D9D4CA; --line-strong:#C6C0B4;
-  --good:#3E7A55; --warn:#B87A1E;
-  --shadow:0 1px 2px rgba(25,21,18,.06), 0 12px 30px -14px rgba(25,21,18,.22);
-  --grain:.035;
-}
-@media (prefers-color-scheme: dark){
-  :root:not([data-theme="light"]){
-    --bg:#14110D; --surface:#1E1914; --surface-2:#241E18;
-    --ink:#ECE6DC; --muted:#9C9488; --faint:#7E766B;
-    --accent:#E9694A; --accent-ink:#1A130F;
-    --silver:#828990; --line:#2E2820; --line-strong:#3B3428;
-    --good:#7FBF97; --warn:#E0AE5C;
-    --shadow:0 1px 2px rgba(0,0,0,.4), 0 18px 44px -18px rgba(0,0,0,.7);
-    --grain:.05;
-  }
-}
-:root[data-theme="dark"]{
-  --bg:#14110D; --surface:#1E1914; --surface-2:#241E18;
-  --ink:#ECE6DC; --muted:#9C9488; --faint:#7E766B;
-  --accent:#E9694A; --accent-ink:#1A130F;
-  --silver:#828990; --line:#2E2820; --line-strong:#3B3428;
-  --good:#7FBF97; --warn:#E0AE5C;
-  --shadow:0 1px 2px rgba(0,0,0,.4), 0 18px 44px -18px rgba(0,0,0,.7);
-  --grain:.05;
-}
 
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{
-  margin:0; background:var(--bg); color:var(--ink);
-  font-family:"Hanken Grotesk",system-ui,sans-serif;
-  font-size:17px; line-height:1.6; -webkit-font-smoothing:antialiased;
-  overflow-x:hidden;
-}
-body::before{
-  content:""; position:fixed; inset:0; z-index:9999; pointer-events:none;
-  opacity:var(--grain); mix-blend-mode:multiply;
-  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
-}
-h1,h2,h3{font-family:"Fraunces",Georgia,serif; font-weight:500; line-height:1.05; text-wrap:balance; margin:0}
-p{margin:0}
-a{color:inherit}
-.mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
-.wrap{max-width:1120px; margin:0 auto; padding:0 24px}
-.eyebrow{font-family:"IBM Plex Mono",monospace; font-size:12px; letter-spacing:.18em; text-transform:uppercase; color:var(--accent); font-weight:500}
-.muted{color:var(--muted)}
-
-/* ---------- top bar ---------- */
-header.bar{position:sticky; top:0; z-index:50; backdrop-filter:blur(10px);
-  background:color-mix(in srgb, var(--bg) 82%, transparent); border-bottom:1px solid var(--line)}
-.bar .row{display:flex; align-items:center; gap:22px; height:64px}
-.brand{display:flex; align-items:center; gap:10px; font-family:"Fraunces",serif; font-weight:600; font-size:22px; letter-spacing:-.01em}
-.brand .dot{width:11px; height:11px; border-radius:50%; background:var(--accent);
-  box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 22%, transparent)}
-nav.links{display:flex; gap:22px; margin-left:auto; font-size:14.5px}
-nav.links a{color:var(--muted); text-decoration:none; transition:color .15s}
-nav.links a:hover{color:var(--ink)}
-.iconbtn{background:none; border:1px solid var(--line-strong); color:var(--ink); width:38px; height:38px;
-  border-radius:9px; cursor:pointer; display:grid; place-items:center; transition:background .15s,border-color .15s}
-.iconbtn:hover{background:var(--surface-2); border-color:var(--accent)}
-.btn{font:inherit; font-weight:600; font-size:15px; border-radius:10px; padding:11px 18px; cursor:pointer;
-  border:1px solid transparent; transition:transform .12s, box-shadow .15s, background .15s; text-decoration:none; display:inline-flex; align-items:center; gap:9px}
-.btn:active{transform:translateY(1px)}
-.btn.primary{background:var(--accent); color:var(--accent-ink); box-shadow:var(--shadow)}
-.btn.primary:hover{box-shadow:0 10px 26px -10px color-mix(in srgb,var(--accent) 60%, transparent)}
-.btn.ghost{background:var(--surface); color:var(--ink); border-color:var(--line-strong)}
-.btn.ghost:hover{border-color:var(--accent)}
-@media(max-width:720px){nav.links{display:none}}
-
-/* ---------- hero ---------- */
-.hero{position:relative; overflow:hidden; min-height:min(84vh,760px); display:flex; align-items:center; padding:80px 0}
-.hero-photo{position:absolute; inset:0; z-index:0}
-.hero-photo #heroBg{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:68% 42%; display:block}
-.hero-photo .photo-scrim{position:absolute; inset:0; z-index:1; pointer-events:none;
-  background:linear-gradient(90deg, var(--bg) 8%, color-mix(in srgb,var(--bg) 72%, transparent) 34%, transparent 66%),
-             linear-gradient(0deg, var(--bg) 2%, transparent 22%),
-             linear-gradient(180deg, color-mix(in srgb,var(--bg) 40%, transparent), transparent 18%),
-             radial-gradient(130% 95% at 78% 42%, transparent 44%, color-mix(in srgb,var(--bg) 50%, transparent) 100%)}
-.hero-photo .scanband{position:absolute; top:-34%; left:0; right:0; height:34%; z-index:2; pointer-events:none;
-  background-image:radial-gradient(circle, rgba(127,191,151,.9) 0 1.3px, transparent 1.7px); background-size:11px 11px;
-  -webkit-mask-image:linear-gradient(to bottom, transparent, #000 42%, #000 58%, transparent);
-          mask-image:linear-gradient(to bottom, transparent, #000 42%, #000 58%, transparent);
-  animation:scandown 5s cubic-bezier(.5,0,.3,1) infinite}
-@keyframes scandown{0%{top:-34%; opacity:0}6%{opacity:1}30%{top:100%; opacity:1}34%{opacity:0}100%{top:100%; opacity:0}}
-.hero-photo .hoverdots{position:absolute; inset:0; z-index:3; opacity:0; transition:opacity .35s ease; pointer-events:none;
-  background-image:radial-gradient(circle, rgba(127,191,151,.95) 0 1.3px, transparent 1.7px); background-size:11px 11px;
-  -webkit-mask-image:radial-gradient(circle 150px at var(--mx,60%) var(--my,50%), #000 0%, transparent 72%);
-          mask-image:radial-gradient(circle 150px at var(--mx,60%) var(--my,50%), #000 0%, transparent 72%)}
-.hero-photo:hover .hoverdots{opacity:1}
-.hero .wrap{position:relative; z-index:5; pointer-events:none}
-.hero-copy{max-width:600px; pointer-events:auto}
-.hero h1{font-size:clamp(40px,6vw,68px); letter-spacing:-.02em}
-.hero h1 em{font-style:italic; color:var(--accent)}
-.hero .lead{font-size:20px; color:var(--muted); margin-top:22px; max-width:38ch}
-.hero .cta{display:flex; gap:14px; margin-top:32px; flex-wrap:wrap}
-.hero .assure{margin-top:22px; font-size:13.5px; color:var(--faint); display:flex; gap:18px; flex-wrap:wrap}
-.hero .assure span{display:flex; align-items:center; gap:7px}
-.tick{width:15px; height:15px; color:var(--accent); flex:none}
-/* vídeo abaixo do hero */
-.hero-reel{padding:6px 0 28px}
-.reel-frame{max-width:1200px; margin:0 auto; aspect-ratio:16/9; border-radius:18px; overflow:hidden; border:1px solid var(--line-strong); box-shadow:var(--shadow); background:#100D0A}
-.reel-frame iframe{width:100%; height:100%; border:0; display:block}
-@media(max-width:860px){
-  .hero-photo #heroBg,.hero-photo .scanband,.hero-photo .hoverdots{width:100%}
-  .hero-photo .photo-scrim{background:linear-gradient(0deg, var(--bg) 10%, color-mix(in srgb,var(--bg) 74%, transparent) 58%, color-mix(in srgb,var(--bg) 40%, transparent))}
-  .hero-copy{max-width:100%}
-}
-
-/* lightbox visual */
-.lightbox{position:relative; border-radius:16px; overflow:hidden; border:1px solid var(--line-strong);
-  box-shadow:var(--shadow); background:#0d0b09; aspect-ratio:4/3}
-.lightbox canvas{display:block; width:100%; height:100%}
-.lightbox .scan{position:absolute; left:0; right:0; height:34%; top:-34%;
-  background:linear-gradient(to bottom, transparent, color-mix(in srgb,var(--accent) 26%, transparent) 60%, color-mix(in srgb,var(--accent) 42%, transparent));
-  mix-blend-mode:screen; animation:scan 5.4s cubic-bezier(.6,0,.4,1) infinite}
-.lightbox .cap{position:absolute; left:14px; bottom:12px; font-family:"IBM Plex Mono",monospace; font-size:11px;
-  letter-spacing:.08em; color:#EEE; background:rgba(0,0,0,.42); padding:5px 9px; border-radius:6px; backdrop-filter:blur(3px)}
-.lightbox .badge{position:absolute; right:12px; top:12px; font-family:"IBM Plex Mono",monospace; font-size:10.5px;
-  letter-spacing:.1em; text-transform:uppercase; color:#fff; background:color-mix(in srgb,var(--accent) 88%, black); padding:5px 9px; border-radius:20px}
-@keyframes scan{0%{top:-34%}55%{top:100%}100%{top:100%}}
-@media(prefers-reduced-motion:reduce){.lightbox .scan{animation:none; opacity:.25; top:33%}}
-/* hero video */
-.hero-video{position:relative; aspect-ratio:16/9; border-radius:16px; overflow:hidden; border:1px solid var(--line-strong); box-shadow:var(--shadow); background:#100D0A}
-.hero-video iframe{position:absolute; inset:0; width:100%; height:100%; border:0; display:block}
-
-/* ---------- generic section ---------- */
-section{padding:64px 0; position:relative}
-.sec-head{max-width:60ch}
-.sec-head h2{font-size:clamp(28px,4vw,40px); letter-spacing:-.015em; margin-top:12px}
-.sec-head p{color:var(--muted); margin-top:14px; font-size:18px}
-.rule{height:1px; background:var(--line); border:0; margin:0}
-
-/* pain compare */
-.compare{display:grid; grid-template-columns:1fr 1fr; gap:24px; margin-top:40px}
-.frame{border:1px solid var(--line-strong); border-radius:14px; overflow:hidden; background:var(--surface); box-shadow:var(--shadow)}
-.frame canvas{display:block; width:100%; aspect-ratio:3/2}
-.frame .lab{padding:14px 16px; display:flex; align-items:center; justify-content:space-between; gap:10px; border-top:1px solid var(--line)}
-.frame .lab b{font-family:"Fraunces",serif; font-weight:600; font-size:16px}
-.frame .lab span{font-size:13px; color:var(--muted)}
-.pill{font-family:"IBM Plex Mono",monospace; font-size:11px; letter-spacing:.06em; padding:3px 9px; border-radius:20px; text-transform:uppercase; font-weight:500}
-.pill.bad{color:var(--warn); background:color-mix(in srgb,var(--warn) 15%, transparent)}
-.pill.ok{color:var(--good); background:color-mix(in srgb,var(--good) 16%, transparent)}
-@media(max-width:720px){.compare{grid-template-columns:1fr}}
-
-/* steps */
-.steps{display:grid; grid-template-columns:repeat(3,1fr); gap:22px; margin-top:44px; counter-reset:s}
-.step{background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:26px 24px; position:relative}
-.step::before{counter-increment:s; content:counter(s,decimal-leading-zero); font-family:"IBM Plex Mono",monospace;
-  font-size:12px; color:var(--accent); letter-spacing:.1em}
-.step h3{font-size:21px; margin:14px 0 8px}
-.step p{font-size:15px; color:var(--muted)}
-.step .ic{position:absolute; top:22px; right:22px; color:var(--silver); opacity:.8}
-@media(max-width:820px){.steps{grid-template-columns:1fr}}
-
-/* ---------- demo console ---------- */
-#demo{background:var(--surface-2); border-top:1px solid var(--line); border-bottom:1px solid var(--line)}
-.trailer-wrap{margin-top:38px; max-width:1080px; margin-left:auto; margin-right:auto; aspect-ratio:16/9; border-radius:16px; overflow:hidden; border:1px solid var(--line-strong); box-shadow:var(--shadow); background:#100D0A}
-.trailer{width:100%; height:100%; border:0; display:block}
-.do-divider{display:flex; align-items:center; gap:16px; max-width:900px; margin:26px auto 0; color:var(--faint); font-family:"IBM Plex Mono",monospace; font-size:12px; letter-spacing:.14em; text-transform:uppercase}
-.do-divider::before,.do-divider::after{content:""; flex:1; height:1px; background:var(--line)}
-.console{margin-top:22px; border:1px solid var(--line-strong); border-radius:16px; overflow:hidden; background:var(--surface); box-shadow:var(--shadow)}
-.console .tabs{display:flex; border-bottom:1px solid var(--line); background:var(--surface-2)}
-.console .tabs button{flex:1; font:inherit; font-weight:600; font-size:15px; padding:15px; background:none; border:0; cursor:pointer; color:var(--muted);
-  border-bottom:2px solid transparent; display:flex; align-items:center; justify-content:center; gap:9px; transition:color .15s}
-.console .tabs button[aria-selected="true"]{color:var(--ink); border-bottom-color:var(--accent); background:var(--surface)}
-.panel{display:none; padding:28px}
-.panel[data-active="true"]{display:grid; grid-template-columns:.9fr 1.1fr; gap:28px}
-@media(max-width:820px){.panel[data-active="true"]{grid-template-columns:1fr}}
-.field{margin-bottom:14px}
-.field label{display:block; font-size:12.5px; font-weight:600; letter-spacing:.04em; text-transform:uppercase; color:var(--muted); margin-bottom:6px}
-.field input{width:100%; font:inherit; font-size:15px; padding:11px 13px; border-radius:10px; border:1px solid var(--line-strong); background:var(--bg); color:var(--ink)}
-.field input:focus{outline:2px solid color-mix(in srgb,var(--accent) 55%, transparent); outline-offset:1px; border-color:var(--accent)}
-.drop{border:1.5px dashed var(--line-strong); border-radius:12px; padding:22px; text-align:center; cursor:pointer; color:var(--muted);
-  font-size:14px; transition:border-color .15s, background .15s; background:var(--bg)}
-.drop:hover,.drop.over{border-color:var(--accent); background:var(--surface-2); color:var(--ink)}
-.drop b{color:var(--ink); font-weight:600}
-.stage{background:#0d0b09; border-radius:12px; border:1px solid var(--line-strong); overflow:hidden; position:relative; min-height:220px; display:grid; place-items:center}
-.stage canvas{display:block; max-width:100%; max-height:340px}
-.stage .empty{color:#8a827a; font-size:14px; padding:40px; text-align:center; font-family:"IBM Plex Mono",monospace}
-.stage .tag{position:absolute; left:10px; top:10px; font-family:"IBM Plex Mono",monospace; font-size:10px; letter-spacing:.08em;
-  text-transform:uppercase; color:#eee; background:rgba(0,0,0,.5); padding:4px 8px; border-radius:5px}
-.readout{margin-top:16px; font-family:"IBM Plex Mono",monospace; font-size:13px; border:1px solid var(--line); border-radius:12px; overflow:hidden}
-.readout .r{display:flex; justify-content:space-between; gap:12px; padding:10px 14px; border-bottom:1px solid var(--line)}
-.readout .r:last-child{border-bottom:0}
-.readout .r span:first-child{color:var(--muted)}
-.readout .r span:last-child{text-align:right; word-break:break-word}
-.result{margin-top:16px; border-radius:12px; padding:18px; border:1px solid var(--line); display:none}
-.result.show{display:block}
-.result.hit{border-color:color-mix(in srgb,var(--good) 55%,var(--line)); background:color-mix(in srgb,var(--good) 9%, transparent)}
-.result.miss{border-color:color-mix(in srgb,var(--warn) 55%,var(--line)); background:color-mix(in srgb,var(--warn) 9%, transparent)}
-.result h4{font-family:"Fraunces",serif; font-weight:600; font-size:19px; margin:0 0 4px}
-.conf{height:7px; border-radius:6px; background:var(--line); overflow:hidden; margin:12px 0 4px}
-.conf i{display:block; height:100%; background:var(--good)}
-.actions{display:flex; gap:10px; flex-wrap:wrap; margin-top:16px}
-.btn.sm{padding:9px 14px; font-size:13.5px}
-.note{font-size:12.5px; color:var(--faint); margin-top:12px; line-height:1.5}
-
-/* use cases */
-.cases{display:grid; grid-template-columns:repeat(4,1fr); gap:16px; margin-top:40px}
-.case{border:1px solid var(--line); border-radius:13px; padding:22px; background:var(--surface)}
-.case .k{font-family:"IBM Plex Mono",monospace; font-size:11px; color:var(--accent); letter-spacing:.1em}
-.case h3{font-size:18px; margin:12px 0 7px}
-.case p{font-size:14px; color:var(--muted)}
-@media(max-width:900px){.cases{grid-template-columns:1fr 1fr}}
-@media(max-width:560px){.cases{grid-template-columns:1fr}}
-
-/* pricing */
-.tiers{display:grid; grid-template-columns:repeat(3,1fr); gap:20px; margin-top:44px}
-.tier{border:1px solid var(--line-strong); border-radius:16px; padding:28px; background:var(--surface); display:flex; flex-direction:column}
-.tier.feat{border-color:var(--accent); box-shadow:0 0 0 1px var(--accent), var(--shadow); position:relative}
-.tier.feat::after{content:"mais escolhido"; position:absolute; top:-11px; left:28px; font-family:"IBM Plex Mono",monospace;
-  font-size:10.5px; letter-spacing:.12em; text-transform:uppercase; background:var(--accent); color:var(--accent-ink); padding:4px 10px; border-radius:20px}
-.tier .nm{font-family:"Fraunces",serif; font-weight:600; font-size:22px}
-.tier .pr{font-size:34px; font-weight:700; margin:14px 0 2px; letter-spacing:-.02em}
-.tier .pr small{font-size:15px; font-weight:500; color:var(--muted)}
-.tier .desc{font-size:14px; color:var(--muted); min-height:40px}
-.tier ul{list-style:none; padding:0; margin:20px 0; display:flex; flex-direction:column; gap:11px; font-size:14.5px}
-.tier li{display:flex; gap:10px; align-items:flex-start}
-.tier li .tick{margin-top:4px}
-.tier .btn{margin-top:auto; justify-content:center}
-@media(max-width:820px){.tiers{grid-template-columns:1fr}}
-
-/* faq */
-.faq{margin-top:36px; border-top:1px solid var(--line)}
-details{border-bottom:1px solid var(--line); padding:6px 0}
-summary{cursor:pointer; list-style:none; padding:18px 4px; font-family:"Fraunces",serif; font-size:19px; font-weight:500; display:flex; justify-content:space-between; gap:16px; align-items:center}
-summary::-webkit-details-marker{display:none}
-summary .cx{color:var(--accent); transition:transform .2s; flex:none; font-family:monospace}
-details[open] summary .cx{transform:rotate(45deg)}
-details p{padding:0 4px 20px; color:var(--muted); font-size:15.5px; max-width:74ch}
-details p b{color:var(--ink); font-weight:600}
-
-footer{border-top:1px solid var(--line); padding:44px 0 60px; color:var(--muted); font-size:14px}
-footer .row{display:flex; justify-content:space-between; gap:20px; flex-wrap:wrap; align-items:center}
-footer .brand{font-size:19px; color:var(--ink)}
-.disc{margin-top:20px; font-size:12.5px; color:var(--faint); max-width:78ch; line-height:1.6}
-
-.toast{position:fixed; left:50%; bottom:28px; transform:translateX(-50%) translateY(20px); opacity:0; pointer-events:none;
-  background:var(--ink); color:var(--bg); font-size:14px; font-weight:500; padding:11px 18px; border-radius:10px; box-shadow:var(--shadow);
-  transition:opacity .2s, transform .2s; z-index:200}
-.toast.show{opacity:1; transform:translateX(-50%) translateY(0)}
-</style>
-
+<!-- Roda antes da primeira pintura: define .motion/.scrub para o CSS nao piscar. -->
+<script>document.documentElement.classList.add('motion');
+/* O scrub dos tres passos segue a preferencia do sistema por padrao.
+   ?motion=1 liga a forca (e grava), ?motion=0 desliga, ?motion=auto volta ao sistema. */
+(function(){
+  var K='latente_motion', pref=null;
+  var q=new URLSearchParams(location.search).get('motion');
+  if(q!==null){ try{ q==='auto' ? localStorage.removeItem(K) : localStorage.setItem(K,q); }catch(e){} }
+  try{ pref=localStorage.getItem(K); }catch(e){}
+  /* a URL manda nesta carga, mesmo se o localStorage estiver bloqueado */
+  var on = (q!==null && q!=='auto') ? q!=='0'
+         : pref!==null ? pref!=='0'
+         : !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(on) document.documentElement.classList.add('scrub');
+})();</script>
+</head>
+<body>
 <header class="bar">
   <div class="wrap row">
-    <div class="brand"><span class="dot"></span>Latente</div>
+    <div class="brand"><span class="dot"></span>Latente<sup>®</sup></div>
     <nav class="links">
-      <a href="#como">Como funciona</a>
-      <a href="#demo">Demonstração</a>
-      <a href="#planos">Planos</a>
-      <a href="#faq">Dúvidas</a>
+      <a href="#como">Como<sup>3</sup></a>
+      <a href="#demo">Demo</a>
+      <a href="#planos">Planos<sup>3</sup></a>
+      <a href="#faq">Dúvidas<sup>5</sup></a>
     </nav>
+    <div class="acts">
     <button class="iconbtn" id="theme" title="Alternar tema" aria-label="Alternar tema">
       <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M19.1 4.9l-1.8 1.8M6.7 17.3l-1.8 1.8"/></svg>
     </button>
     <a href="#demo" class="btn primary" style="padding:9px 16px">Testar agora</a>
+    </div>
   </div>
 </header>
 
 <!-- ============ HERO ============ -->
 <section class="hero">
   <div class="hero-photo" id="heroPhoto">
-    <canvas id="heroBg" width="1760" height="760"></canvas>
+    <canvas id="heroBg" width="1100" height="1500"></canvas>
     <div class="scanband"></div>
     <div class="hoverdots"></div>
     <div class="photo-scrim"></div>
   </div>
-  <div class="wrap">
-    <div class="hero-copy">
-      <span class="eyebrow">Marca d'água forense · invisível</span>
-      <h1>Sua assinatura vive <em>dentro</em> da foto — e ninguém a vê.</h1>
-      <p class="lead">A Latente sela cada entrega com uma marca invisível e única. A imagem sai limpa, do jeito que você fotografou. Se ela reaparecer por aí, você prova de onde vazou.</p>
+
+  <div class="hero-grid">
+    <span class="mk m1" data-reveal style="--rv-y:0; --rv-d:.15s">// 00.01°</span>
+    <span class="mk m2" data-reveal style="--rv-y:0; --rv-d:.25s">// 00.02°</span>
+    <span class="mk m3" data-reveal style="--rv-y:0; --rv-d:.35s">// 00.03°</span>
+
+    <div class="z-head">
+      <h1 data-split>Sua assinatura vive <em data-develop>dentro</em> da foto — e ninguém a vê<b class="pt" data-develop>.</b></h1>
+    </div>
+
+    <div class="z-stat" data-reveal style="--rv-y:18px; --rv-d:.5s">
+      <div class="big">2048</div>
+      <div class="cap">bits de assinatura costurados<br>em cada canto da imagem</div>
+      <div class="sig"><b></b> selo ativo</div>
+    </div>
+
+    <div class="z-mark">
+      <h2 class="wordmark" data-reveal style="--rv-y:0; --rv-b:26px; --rv-s:1.06; --rv-d:.34s"><span class="a">Latente</span><span class="sl">\</span>Forense</h2>
+    </div>
+
+    <div class="z-copy" data-reveal style="--rv-y:22px; --rv-d:.62s">
+      <p class="desc">Marca d'água forense para fotógrafos.<br>A foto sai limpa — o rastro fica dentro dela.</p>
+      <div class="hair"></div>
+      <p class="clock"><span id="clk">agora --:--:--</span><br>UTC−3 · tudo roda no seu navegador</p>
       <div class="cta">
-        <a href="#reel" class="btn primary">Ver a demonstração
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        <a href="#demo" class="btn primary">Testar agora
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
         </a>
-        <a href="#como" class="btn ghost">Como funciona</a>
+        <a href="#como" class="btn ghost">Como funciona
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
       </div>
-      <div class="assure">
-        <span><svg class="tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg> Nenhuma marca visível na foto</span>
-        <span><svg class="tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg> Roda no seu navegador, offline</span>
-        <span><svg class="tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg> Uma assinatura por cliente</span>
+    </div>
+
+    <div class="z-reel" data-reveal style="--rv-y:30px; --rv-s:.985; --rv-d:.74s">
+      <div class="reel-lab">Demonstração <i></i> \\2026</div>
+      <div class="reel-frame" id="reel" role="button" tabindex="0" aria-label="Abrir a demonstração em tela cheia">
+        <iframe src="demo.html" title="Vídeo case da Latente" tabindex="-1"></iframe>
+        <span class="zoom">ver inteiro</span>
       </div>
+      <div class="reel-note"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l9 9-9 9-9-9z"/></svg> uma assinatura por cliente, invisível a olho nu</div>
     </div>
   </div>
 </section>
 
-<!-- ============ VÍDEO (logo abaixo do hero) ============ -->
-<section class="hero-reel" id="reel">
-  <div class="wrap">
-    <div class="reel-frame"><iframe src="demo.html" title="Vídeo case da Latente"></iframe></div>
+<div class="reel-full" id="reelFull">
+  <button class="x" id="reelX" aria-label="Fechar">×</button>
+  <div class="box"><iframe id="reelFullFrame" title="Demonstração da Latente"></iframe></div>
+</div>
+
+<!-- ============ FITA ============ -->
+<div class="ticker" aria-hidden="true">
+  <div class="track">
+    <div class="grp"><b>selar</b><i></i><b>entregar</b><i></i><b>rastrear</b><i></i><b>provar</b><i></i></div>
+    <div class="grp"><b>selar</b><i></i><b>entregar</b><i></i><b>rastrear</b><i></i><b>provar</b><i></i></div>
   </div>
-</section>
+</div>
 
 <!-- ============ PAIN ============ -->
 <section id="por-que">
   <div class="wrap">
     <div class="sec-head">
-      <span class="eyebrow">O problema</span>
+      <span class="eyebrow" data-n="00.01">O problema</span>
       <h2>A marca d'água visível protege destruindo a imagem.</h2>
       <p>Você passou horas na luz, na composição, na cor — e cobre tudo com um logo semitransparente que grita "amostra". A Latente faz o contrário: protege sem tocar no que se vê.</p>
     </div>
@@ -326,29 +132,96 @@ footer .brand{font-size:19px; color:var(--ink)}
 <hr class="rule">
 
 <!-- ============ HOW ============ -->
-<section id="como">
-  <div class="wrap">
+<section id="como" class="stack">
+  <div class="wrap" style="padding-top:8vh; padding-bottom:2.4vh">
     <div class="sec-head">
-      <span class="eyebrow">Três passos</span>
+      <span class="eyebrow" data-n="00.02">Três passos</span>
       <h2>Selar, entregar, rastrear.</h2>
       <p>O mesmo negativo, três entregas diferentes — cada uma com uma assinatura própria. Se uma delas aparecer onde não devia, a própria imagem te diz qual foi.</p>
     </div>
-    <div class="steps">
-      <div class="step">
-        <svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="12" cy="12" r="3.4"/></svg>
-        <h3>Selar</h3>
-        <p>Você sobe a foto e escreve para quem vai (cliente, canal, licença). A Latente costura uma assinatura invisível e única em toda a imagem. Visualmente, nada muda.</p>
+  </div>
+  <div class="steps-scroll" id="stepsScroll">
+    <div class="steps-rail" id="stepsRail" data-act="1">
+      <div class="wrap steps-grid">
+
+        <article class="stp" data-i="1">
+          <header><span class="mono">// 00.02.1°</span><b>01</b></header>
+          <div class="stg">
+            <div class="stg-end" aria-hidden="true">
+              <div class="phbox">
+                <div class="ph"></div>
+                <i class="lock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path class="shk" d="M8.2 11V7.6a3.8 3.8 0 0 1 7.6 0V11" style="stroke-dashoffset:0"/><rect x="4.6" y="10.6" width="14.8" height="9.8" rx="2.6" fill="currentColor" stroke="none"/></svg></i>
+              </div>
+            </div>
+          </div>
+          <h3>Selar</h3>
+          <p>Você sobe a foto e diz para quem ela vai. A Latente costura uma assinatura única na imagem inteira — e visualmente nada muda.</p>
+        </article>
+
+        <article class="stp" data-i="2">
+          <header><span class="mono">// 00.02.2°</span><b>02</b></header>
+          <div class="stg">
+            <div class="coins" aria-hidden="true">
+              <i data-scrub style="animation-name:stp-coin; --l:8%;  --d:0; --dx:-22; --rot:-18; --fs:17; --cc:var(--good)">$</i>
+              <i data-scrub style="animation-name:stp-coin; --l:18%; --d:3; --dx:14;  --rot:22;  --fs:22; --cc:var(--accent)">$</i>
+              <i data-scrub style="animation-name:stp-coin; --l:27%; --d:1; --dx:-9;  --rot:-9;  --fs:14; --cc:var(--good)">$</i>
+              <i data-scrub style="animation-name:stp-coin; --l:36%; --d:5; --dx:26;  --rot:30;  --fs:26; --cc:var(--good)">$</i>
+              <i data-scrub style="animation-name:stp-coin; --l:45%; --d:2; --dx:-30; --rot:-25; --fs:19; --cc:var(--accent)">$</i>
+              <i data-scrub style="animation-name:stp-coin; --l:54%; --d:7; --dx:11;  --rot:14;  --fs:15; --cc:var(--good)">$</i>
+              <i data-scrub style="animation-name:stp-coin; --l:63%; --d:4; --dx:-16; --rot:-32; --fs:23; --cc:var(--good)">$</i>
+              <i data-scrub style="animation-name:stp-coin; --l:72%; --d:6; --dx:20;  --rot:19;  --fs:18; --cc:var(--accent)">$</i>
+              <i data-scrub style="animation-name:stp-coin; --l:81%; --d:1; --dx:-25; --rot:-12; --fs:16; --cc:var(--good)">$</i>
+              <i data-scrub style="animation-name:stp-coin; --l:90%; --d:3; --dx:8;   --rot:26;  --fs:21; --cc:var(--good)">$</i>
+              <i data-scrub style="animation-name:stp-coin; --l:13%; --d:6; --dx:17;  --rot:20;  --fs:13; --cc:var(--accent)">$</i>
+              <i data-scrub style="animation-name:stp-coin; --l:40%; --d:2; --dx:-13; --rot:-24; --fs:25; --cc:var(--good)">$</i>
+              <i data-scrub style="animation-name:stp-coin; --l:68%; --d:5; --dx:24;  --rot:11;  --fs:17; --cc:var(--good)">$</i>
+              <i data-scrub style="animation-name:stp-coin; --l:86%; --d:0; --dx:-19; --rot:-16; --fs:20; --cc:var(--accent)">$</i>
+            </div>
+            <b class="money" id="stpMoney" data-scrub style="animation-name:stp-money">R$ 2.480</b>
+            <div class="stg-end" aria-hidden="true">
+              <div class="phbox"><div class="ph"></div></div>
+            </div>
+          </div>
+          <h3>Entregar</h3>
+          <p>Envie como sempre — WhatsApp, e-mail, prévia, banco. Cada destinatário leva um selo diferente, sem saber que ele existe.</p>
+        </article>
+
+        <article class="stp" data-i="3">
+          <header><span class="mono">// 00.02.3°</span><b>03</b></header>
+          <div class="stg">
+            <div class="map" data-scrub style="animation-name:stp-map" aria-hidden="true"></div>
+            <div class="radar" data-scrub style="animation-name:stp-radaron" aria-hidden="true"><i></i><i></i><i></i></div>
+            <div class="dot" data-scrub style="animation-name:stp-dot" aria-hidden="true"><i></i></div>
+            <div class="chk" data-scrub style="animation-name:stp-chk" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path class="tk" d="M5 13l4.6 4.6L19 7" data-scrub style="animation-name:stp-tk"/></svg>
+            </div>
+            <span class="trace" data-scrub style="animation-name:stp-trace" aria-hidden="true">rastreado · 12/03 · cliente_04</span>
+            <!-- sem .stg-end aqui: parados, estes mesmos elementos ja sao o estado final -->
+          </div>
+          <h3>Rastrear</h3>
+          <p>Achou a foto onde não devia? Joga na Latente: ela lê o selo e devolve entrega, data e destinatário.</p>
+        </article>
+
       </div>
-      <div class="step">
-        <svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 12l16-8-6 16-3-7z"/></svg>
-        <h3>Entregar</h3>
-        <p>Envia normalmente — WhatsApp, e-mail, prévia pro cliente, banco de imagens. Cada destinatário recebe um selo diferente, sem saber que ele existe.</p>
+
+      <div class="trav-layer" aria-hidden="true">
+        <i class="gh"><span class="ph"></span></i>
+        <i class="gh"><span class="ph"></span></i>
+        <div class="trav" id="stpTrav" data-scrub style="animation-name:stp-fade">
+          <div class="tv-float">
+            <div class="tv-spin" data-scrub style="animation-name:stp-spin"><div class="ph"></div></div>
+            <i class="ring" data-scrub style="animation-name:stp-ring"></i>
+            <i class="lock" data-scrub style="animation-name:stp-lock">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+                <path class="shk" d="M8.2 11V7.6a3.8 3.8 0 0 1 7.6 0V11" data-scrub style="animation-name:stp-shk"/>
+                <rect x="4.6" y="10.6" width="14.8" height="9.8" rx="2.6" fill="currentColor" stroke="none"/>
+              </svg>
+            </i>
+            <span class="stamp" data-scrub style="animation-name:stp-stamp">selado · sha-256</span>
+          </div>
+        </div>
       </div>
-      <div class="step">
-        <svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
-        <h3>Rastrear</h3>
-        <p>Achou a foto usada sem combinar? Joga ela na Latente. Ela revela o selo e cruza com seu registro: entrega, data e destinatário na hora.</p>
-      </div>
+
     </div>
   </div>
 </section>
@@ -357,7 +230,7 @@ footer .brand{font-size:19px; color:var(--ink)}
 <section id="demo">
   <div class="wrap">
     <div class="sec-head">
-      <span class="eyebrow">Experimente</span>
+      <span class="eyebrow" data-n="00.03">Experimente</span>
       <h2>Sele uma foto e rastreie você mesmo.</h2>
       <p>O motor de verdade rodando localmente — sua imagem nunca sai deste dispositivo. Sele uma foto, veja que ela fica idêntica, e recupere a assinatura.</p>
     </div>
@@ -428,12 +301,12 @@ footer .brand{font-size:19px; color:var(--ink)}
 <!-- ============ USE CASES ============ -->
 <section id="casos">
   <div class="wrap">
-    <div class="sec-head"><span class="eyebrow">Para quem é</span><h2>Onde a Latente ganha o dia.</h2></div>
+    <div class="sec-head"><span class="eyebrow" data-n="00.04">Para quem é</span><h2>Onde a Latente ganha o dia.</h2></div>
     <div class="cases">
-      <div class="case"><div class="k mono">01</div><h3>Casamento & retrato</h3><p>Prévias liberadas com selo por cliente. Se a foto vira post antes do pagamento, você sabe de quem partiu.</p></div>
-      <div class="case"><div class="k mono">02</div><h3>Banco de imagens</h3><p>Cada licenciamento sai com uma assinatura distinta. Uso fora do contrato deixa de ser palavra contra palavra.</p></div>
-      <div class="case"><div class="k mono">03</div><h3>Fotojornalismo</h3><p>Prove autoria e a versão original, sem poluir a imagem com crédito sobreposto que qualquer um recorta.</p></div>
-      <div class="case"><div class="k mono">04</div><h3>Agência & estúdio</h3><p>Rastreie qual colaborador ou aprovação vazou um material embargado antes da campanha ir ao ar.</p></div>
+      <div class="case" style="--i:0" data-reveal data-late><div class="k">01</div><div><h3>Casamento & retrato</h3><p>Prévias liberadas com selo por cliente. Se a foto vira post antes do pagamento, você sabe de quem partiu.</p></div></div>
+      <div class="case" style="--i:1" data-reveal data-late><div class="k">02</div><div><h3>Banco de imagens</h3><p>Cada licenciamento sai com uma assinatura distinta. Uso fora do contrato deixa de ser palavra contra palavra.</p></div></div>
+      <div class="case" style="--i:2" data-reveal data-late><div class="k">03</div><div><h3>Fotojornalismo</h3><p>Prove autoria e a versão original, sem poluir a imagem com crédito sobreposto que qualquer um recorta.</p></div></div>
+      <div class="case" style="--i:3" data-reveal data-late><div class="k">04</div><div><h3>Agência & estúdio</h3><p>Rastreie qual colaborador ou aprovação vazou um material embargado antes da campanha ir ao ar.</p></div></div>
     </div>
   </div>
 </section>
@@ -443,7 +316,7 @@ footer .brand{font-size:19px; color:var(--ink)}
 <!-- ============ PRICING ============ -->
 <section id="planos">
   <div class="wrap">
-    <div class="sec-head"><span class="eyebrow">Planos</span><h2>Comece de graça. Cresça quando fizer sentido.</h2>
+    <div class="sec-head"><span class="eyebrow" data-n="00.05">Planos</span><h2>Comece de graça. Cresça quando fizer sentido.</h2>
       <p>Preços de protótipo, para validar a proposta com fotógrafos reais.</p></div>
     <div class="tiers">
       <div class="tier">
@@ -487,9 +360,20 @@ footer .brand{font-size:19px; color:var(--ink)}
 </section>
 
 <!-- ============ FAQ ============ -->
+<!-- ============ CREDO ============ -->
+<div class="creed-stack">
+<section class="creed">
+  <div class="wrap">
+    <span class="eyebrow" data-reveal data-late style="--rv-y:14px">Onde a maioria mente</span>
+    <h2 data-reveal data-late style="--rv-y:34px; --rv-d:.08s">Honestidade é o produto.</h2>
+    <p data-reveal data-late style="--rv-y:26px; --rv-d:.18s">O selo aguenta recorte e edição leve. Sob a recompressão pesada que o Instagram aplica, ele degrada — e a gente escreve isso aqui, em corpo 24, em vez de esconder no rodapé. O selo que sobrevive à rede social está sendo construído, e só vamos cobrar por ele quando existir.</p>
+    <p class="fine" data-reveal data-late style="--rv-y:16px; --rv-d:.28s">grava identificador, nunca código · roda no seu navegador · auditável</p>
+  </div>
+</section>
+
 <section id="faq">
   <div class="wrap">
-    <div class="sec-head"><span class="eyebrow">Sem letra miúda</span><h2>As perguntas difíceis, respondidas.</h2></div>
+    <div class="sec-head"><span class="eyebrow" data-n="00.06">Sem letra miúda</span><h2>As perguntas difíceis, respondidas.</h2></div>
     <div class="faq">
       <details open><summary>Isso não é o mesmo truque que escondem malware em imagem? <span class="cx">+</span></summary>
         <p>A técnica de base — esteganografia — é a mesma, do jeito que uma fechadura e uma gazua compartilham a física. A diferença é o que a Latente faz: <b>só grava um identificador de entrega</b>, nunca código executável. A imagem continua sendo uma imagem passiva; abri-la não roda nada. Tudo é <b>client-side e auditável</b>, e o selo pode ser inspecionado por qualquer ferramenta forense. Transparência é o produto.</p></details>
@@ -504,6 +388,7 @@ footer .brand{font-size:19px; color:var(--ink)}
     </div>
   </div>
 </section>
+</div>
 
 <footer>
   <div class="wrap">
@@ -517,222 +402,6 @@ footer .brand{font-size:19px; color:var(--ink)}
 
 <div class="toast" id="toast"></div>
 
-<script>
-/* ================= THEME ================= */
-(function(){
-  const root=document.documentElement, btn=document.getElementById('theme');
-  let saved=null; try{saved=localStorage.getItem('latente_theme')}catch(e){}
-  if(saved) root.setAttribute('data-theme',saved);
-  btn.addEventListener('click',()=>{
-    const cur=root.getAttribute('data-theme');
-    const sysDark=matchMedia('(prefers-color-scheme: dark)').matches;
-    const next=(cur? cur==='dark':sysDark) ? 'light':'dark';
-    root.setAttribute('data-theme',next);
-    try{localStorage.setItem('latente_theme',next)}catch(e){}
-  });
-})();
-
-function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('show'),2400);}
-
-/* ================= sample "photograph" generator ================= */
-function paintPhoto(canvas, seed){
-  const ctx=canvas.getContext('2d'), w=canvas.width, h=canvas.height;
-  let s=seed||7; const rnd=()=>{s=(s*1103515245+12345)&0x7fffffff; return s/0x7fffffff;};
-  // sky-to-earth duotone gradient
-  const g=ctx.createLinearGradient(0,0,w*0.3,h);
-  g.addColorStop(0,'#20303f'); g.addColorStop(.45,'#4a4a55'); g.addColorStop(.7,'#9a7f68'); g.addColorStop(1,'#c9a882');
-  ctx.fillStyle=g; ctx.fillRect(0,0,w,h);
-  // sun glow
-  const sx=w*(.6+rnd()*.2), sy=h*(.28+rnd()*.15);
-  const rg=ctx.createRadialGradient(sx,sy,10,sx,sy,w*.5);
-  rg.addColorStop(0,'rgba(255,236,190,.85)'); rg.addColorStop(.4,'rgba(255,200,140,.28)'); rg.addColorStop(1,'rgba(255,200,140,0)');
-  ctx.fillStyle=rg; ctx.fillRect(0,0,w,h);
-  // hills
-  for(let l=0;l<4;l++){
-    ctx.beginPath(); ctx.moveTo(0,h);
-    const base=h*(.55+l*.11), amp=18+l*10;
-    for(let x=0;x<=w;x+=12){ctx.lineTo(x, base+Math.sin(x*0.012+l*1.7+rnd()*.4)*amp);}
-    ctx.lineTo(w,h); ctx.closePath();
-    const sh=30+l*14; ctx.fillStyle=`rgba(${sh},${sh-6},${sh+8},${.55-l*.05})`; ctx.fill();
-  }
-  // grain
-  const img=ctx.getImageData(0,0,w,h), d=img.data;
-  for(let i=0;i<d.length;i+=4){const n=(rnd()-.5)*16; d[i]+=n; d[i+1]+=n; d[i+2]+=n;}
-  ctx.putImageData(img,0,0);
-}
-function drawVisibleWatermark(canvas){
-  const ctx=canvas.getContext('2d'), w=canvas.width, h=canvas.height;
-  ctx.save(); ctx.globalAlpha=.5; ctx.translate(w/2,h/2); ctx.rotate(-Math.PI/7);
-  ctx.font='bold 46px "Hanken Grotesk", sans-serif'; ctx.fillStyle='#fff'; ctx.textAlign='center';
-  for(let y=-h;y<h;y+=90){for(let x=-w;x<w;x+=280){ctx.fillText('© AMOSTRA', x, y);}}
-  ctx.restore();
-}
-(function(){const a=document.getElementById('painA'),b=document.getElementById('painB');paintPhoto(a,13);paintPhoto(b,13);drawVisibleWatermark(a);})();
-
-/* Hero: foto realista (golden hour) desenhada em canvas */
-function paintReal(canvas){
-  const ctx=canvas.getContext('2d'), w=canvas.width, h=canvas.height; let s=20250825;
-  const rnd=()=>{s=(s*1103515245+12345)&0x7fffffff; return s/0x7fffffff;};
-  const sky=ctx.createLinearGradient(0,0,0,h*0.82);
-  sky.addColorStop(0,'#182838'); sky.addColorStop(.42,'#41465b'); sky.addColorStop(.72,'#b3684c'); sky.addColorStop(1,'#e9a765');
-  ctx.fillStyle=sky; ctx.fillRect(0,0,w,h);
-  const sx=w*.66, sy=h*.5, sun=ctx.createRadialGradient(sx,sy,10,sx,sy,w*.42);
-  sun.addColorStop(0,'rgba(255,241,208,.95)'); sun.addColorStop(.25,'rgba(255,214,150,.5)'); sun.addColorStop(1,'rgba(255,214,150,0)');
-  ctx.fillStyle=sun; ctx.fillRect(0,0,w,h);
-  for(let i=0;i<8;i++){const cx=rnd()*w, cy=h*(.1+rnd()*.3), cw=w*(.16+rnd()*.28);
-    const cg=ctx.createRadialGradient(cx,cy,0,cx,cy,cw); cg.addColorStop(0,`rgba(255,226,196,${.05+rnd()*.06})`); cg.addColorStop(1,'rgba(255,226,196,0)');
-    ctx.save(); ctx.translate(cx,cy); ctx.scale(1,.16); ctx.fillStyle=cg; ctx.beginPath(); ctx.arc(0,0,cw,0,7); ctx.fill(); ctx.restore();}
-  const ridge=(baseY,amp,col,rough)=>{const ph=rnd()*10; ctx.beginPath(); ctx.moveTo(0,h); ctx.lineTo(0,baseY);
-    for(let x=0;x<=w;x+=8){const y=baseY+Math.sin(x*rough+ph)*amp+Math.sin(x*rough*2.7)*amp*.35+(rnd()-.5)*amp*.12; ctx.lineTo(x,y);}
-    ctx.lineTo(w,h); ctx.closePath(); ctx.fillStyle=col; ctx.fill();};
-  ridge(h*.60,26,'rgba(120,105,120,.55)',.006); ridge(h*.66,30,'rgba(86,74,92,.7)',.008);
-  ridge(h*.72,34,'rgba(54,46,60,.82)',.010); ridge(h*.80,40,'rgba(30,26,34,.92)',.013); ridge(h*.90,30,'rgba(15,13,19,1)',.017);
-  const im=ctx.getImageData(0,0,w,h), d=im.data; for(let i=0;i<d.length;i+=4){const n=(rnd()-.5)*16; d[i]+=n; d[i+1]+=n; d[i+2]+=n;} ctx.putImageData(im,0,0);
-  const vg=ctx.createRadialGradient(w*.62,h*.5,h*.2,w*.62,h*.5,w*.78); vg.addColorStop(0,'rgba(0,0,0,0)'); vg.addColorStop(1,'rgba(0,0,0,.45)');
-  ctx.fillStyle=vg; ctx.fillRect(0,0,w,h);
-}
-(function(){
-  const bg=document.getElementById('heroBg'); if(bg) paintReal(bg);
-  const hp=document.getElementById('heroPhoto'), hd=hp&&hp.querySelector('.hoverdots');
-  if(hp&&hd){ hp.addEventListener('mousemove',e=>{ const r=hd.getBoundingClientRect();
-    hd.style.setProperty('--mx', ((e.clientX-r.left)/r.width*100)+'%');
-    hd.style.setProperty('--my', ((e.clientY-r.top)/r.height*100)+'%'); }); }
-})();
-
-/* ================= WATERMARK ENGINE ================= */
-const MAGIC0=0x4C, MAGIC1=0x54, VER=1, BLOCK_BYTES=256, BLOCK_BITS=BLOCK_BYTES*8;
-const enc=new TextEncoder(), dec=new TextDecoder();
-
-function buildBlock(str){
-  const p=enc.encode(str);
-  if(p.length>BLOCK_BYTES-5) throw new Error('payload longo');
-  const b=new Uint8Array(BLOCK_BYTES);
-  b[0]=MAGIC0;b[1]=MAGIC1;b[2]=VER;b[3]=(p.length>>8)&255;b[4]=p.length&255;b.set(p,5);
-  return b;
-}
-function blockBits(b){const bits=new Uint8Array(BLOCK_BITS);for(let i=0;i<b.length;i++)for(let j=0;j<8;j++)bits[i*8+j]=(b[i]>>(7-j))&1;return bits;}
-function embed(imgData,str){
-  const bits=blockBits(buildBlock(str)), d=imgData.data; let k=0;
-  for(let i=0;i<d.length;i++){if((i&3)===3)continue; d[i]=(d[i]&0xFE)|bits[k%BLOCK_BITS]; k++;}
-  return Math.floor(k/BLOCK_BITS);
-}
-function extract(imgData){
-  const d=imgData.data, ones=new Uint32Array(BLOCK_BITS), tot=new Uint32Array(BLOCK_BITS); let k=0;
-  for(let i=0;i<d.length;i++){if((i&3)===3)continue; const pos=k%BLOCK_BITS; if(d[i]&1)ones[pos]++; tot[pos]++; k++;}
-  const bytes=new Uint8Array(BLOCK_BYTES);
-  for(let bi=0;bi<BLOCK_BYTES;bi++){let v=0;for(let j=0;j<8;j++){const pos=bi*8+j;const bit=(tot[pos]>0&&ones[pos]*2>=tot[pos])?1:0;v=(v<<1)|bit;}bytes[bi]=v;}
-  const reps=Math.floor(k/BLOCK_BITS);
-  if(bytes[0]!==MAGIC0||bytes[1]!==MAGIC1) return {ok:false,reps};
-  const len=(bytes[3]<<8)|bytes[4];
-  if(len<=0||len>BLOCK_BYTES-5) return {ok:false,reps};
-  let agree=0,cnt=0;
-  for(let bi=0;bi<5+len;bi++)for(let j=0;j<8;j++){const pos=bi*8+j;if(tot[pos]>0){agree+=Math.max(ones[pos],tot[pos]-ones[pos])/tot[pos];cnt++;}}
-  let payload; try{payload=dec.decode(bytes.slice(5,5+len));}catch(e){return{ok:false,reps};}
-  return {ok:true,reps,confidence:cnt?agree/cnt:0,payload};
-}
-
-/* ================= ledger ================= */
-function ledgerAdd(rec){try{const a=JSON.parse(localStorage.getItem('latente_ledger')||'[]');a.push(rec);localStorage.setItem('latente_ledger',JSON.stringify(a));}catch(e){}}
-function ledgerFind(id){try{const a=JSON.parse(localStorage.getItem('latente_ledger')||'[]');return a.find(r=>r.t===id);}catch(e){return null;}}
-function newId(){const c='0123456789ABCDEF';let r='';for(let i=0;i<4;i++)r+=c[Math.floor(Math.random()*16)];return 'A'+r;}
-
-/* ================= tabs ================= */
-const tabSeal=document.getElementById('tab-seal'),tabTrace=document.getElementById('tab-trace');
-const panSeal=document.getElementById('panel-seal'),panTrace=document.getElementById('panel-trace');
-function showTab(which){
-  const seal=which==='seal';
-  tabSeal.setAttribute('aria-selected',seal); tabTrace.setAttribute('aria-selected',!seal);
-  panSeal.setAttribute('data-active',seal); panTrace.setAttribute('data-active',!seal);
-}
-tabSeal.onclick=()=>showTab('seal'); tabTrace.onclick=()=>showTab('trace');
-
-/* ================= file → imageData ================= */
-function fileToImageData(file){return new Promise((res,rej)=>{const img=new Image();img.onload=()=>{const c=document.createElement('canvas');const scale=Math.min(1,1400/Math.max(img.width,img.height));c.width=Math.round(img.width*scale)||img.width;c.height=Math.round(img.height*scale)||img.height;const x=c.getContext('2d');x.drawImage(img,0,0,c.width,c.height);res(x.getImageData(0,0,c.width,c.height));};img.onerror=()=>rej(new Error('imagem inválida'));img.src=URL.createObjectURL(file);});}
-function sampleImageData(seed){const c=document.createElement('canvas');c.width=800;c.height=600;paintPhoto(c,seed);return c.getContext('2d').getImageData(0,0,800,600);}
-function drawTo(stage,imgData,tag){const c=document.createElement('canvas');c.width=imgData.width;c.height=imgData.height;c.getContext('2d').putImageData(imgData,0,0);stage.innerHTML='';if(tag){const t=document.createElement('div');t.className='tag';t.textContent=tag;stage.appendChild(t);}stage.appendChild(c);return c;}
-
-/* ================= SEAL flow ================= */
-let sealOriginal=null, sealedData=null, sealedId=null;
-const sealDrop=document.getElementById('sealDrop'),sealFile=document.getElementById('sealFile'),sealStage=document.getElementById('sealStage');
-sealDrop.onclick=()=>sealFile.click();
-sealFile.onchange=async e=>{const f=e.target.files[0];if(!f)return;try{sealOriginal=await fileToImageData(f);drawTo(sealStage,sealOriginal,'original');toast('Foto carregada.');}catch(err){toast(err.message);}};
-;['dragover','dragleave','drop'].forEach(ev=>sealDrop.addEventListener(ev,e=>{e.preventDefault();sealDrop.classList.toggle('over',ev==='dragover');if(ev==='drop'&&e.dataTransfer.files[0]){sealFile.files=e.dataTransfer.files;sealFile.onchange({target:sealFile});}}));
-
-document.getElementById('sealBtn').onclick=()=>{
-  const base = sealOriginal || sampleImageData(Math.floor(Math.random()*999));
-  if(!sealOriginal){sealOriginal=base;}
-  sealedId=newId();
-  const rec={t:sealedId, c:document.getElementById('fClient').value||'—', ch:document.getElementById('fChannel').value||'—', l:document.getElementById('fLicense').value||'—', d:new Date().toLocaleDateString('pt-BR')};
-  const work=new ImageData(new Uint8ClampedArray(base.data),base.width,base.height);
-  let reps;
-  try{reps=embed(work, JSON.stringify(rec));}catch(err){toast(err.message);return;}
-  sealedData=work; ledgerAdd(rec);
-  drawTo(sealStage,work,'selada · idêntica');
-  // delta stats
-  let changed=0,maxd=0;for(let i=0;i<base.data.length;i++){if((i&3)===3)continue;const dd=Math.abs(base.data[i]-work.data[i]);if(dd){changed++;if(dd>maxd)maxd=dd;}}
-  const pct=(100*changed/(base.data.length*0.75)).toFixed(0);
-  document.getElementById('oId').textContent=sealedId;
-  document.getElementById('oReps').textContent=reps.toLocaleString('pt-BR')+'×';
-  document.getElementById('oDelta').textContent='≤ '+maxd+' nível · imperceptível';
-  document.getElementById('sealOut').style.display='block';
-  document.getElementById('sealActions').style.display='flex';
-  toast('Imagem selada como '+sealedId);
-};
-
-document.getElementById('diffBtn').onclick=()=>{
-  if(!sealedData||!sealOriginal)return;
-  const w=sealedData.width,h=sealedData.height,out=new ImageData(w,h);
-  for(let i=0;i<out.data.length;i+=4){for(let k=0;k<3;k++){const dd=Math.abs(sealedData.data[i+k]-sealOriginal.data[i+k])*60;out.data[i+k]=Math.min(255,dd);}out.data[i+3]=255;}
-  drawTo(sealStage,out,'assinatura revelada ×60');
-  toast('Esta é a marca invisível, amplificada 60×.');
-};
-document.getElementById('toTrace').onclick=()=>{
-  if(!sealedData)return;
-  loadTrace(new ImageData(new Uint8ClampedArray(sealedData.data),sealedData.width,sealedData.height),'da selagem');
-  showTab('trace'); document.getElementById('demo').scrollIntoView({behavior:'smooth'});
-};
-
-/* ================= TRACE flow ================= */
-let traceData=null;
-const traceDrop=document.getElementById('traceDrop'),traceFile=document.getElementById('traceFile'),traceStage=document.getElementById('traceStage'),traceBtn=document.getElementById('traceBtn');
-function loadTrace(imgData,tag){traceData=imgData;drawTo(traceStage,imgData,tag||'suspeita');traceBtn.disabled=false;document.getElementById('traceResult').classList.remove('show');}
-traceDrop.onclick=()=>traceFile.click();
-traceFile.onchange=async e=>{const f=e.target.files[0];if(!f)return;try{loadTrace(await fileToImageData(f));toast('Imagem carregada para análise.');}catch(err){toast(err.message);}};
-;['dragover','dragleave','drop'].forEach(ev=>traceDrop.addEventListener(ev,e=>{e.preventDefault();traceDrop.classList.toggle('over',ev==='dragover');if(ev==='drop'&&e.dataTransfer.files[0]){traceFile.files=e.dataTransfer.files;traceFile.onchange({target:traceFile});}}));
-
-traceBtn.onclick=()=>{
-  if(!traceData)return;
-  const res=extract(traceData);
-  const box=document.getElementById('traceResult'),title=document.getElementById('rTitle'),body=document.getElementById('rBody'),conf=document.getElementById('rConf'),confLab=document.getElementById('rConfLab'),detail=document.getElementById('rDetail');
-  box.classList.add('show');
-  if(!res.ok){
-    box.className='result show miss';
-    title.textContent='Nenhuma assinatura Latente encontrada';
-    body.textContent='Esta imagem não carrega um selo legível — ou nunca foi selada, ou foi recomprimida a ponto de destruí-lo (JPG pesado de rede social).';
-    conf.style.width='0%'; confLab.textContent=''; detail.style.display='none';
-    return;
-  }
-  let rec=null; try{rec=JSON.parse(res.payload);}catch(e){}
-  box.className='result show hit';
-  title.textContent='Assinatura recuperada ✓';
-  const pc=Math.round(res.confidence*100);
-  conf.style.width=pc+'%'; conf.style.background=pc>85?'var(--good)':'var(--warn)';
-  confLab.textContent='confiança '+pc+'% · '+res.reps.toLocaleString('pt-BR')+' cópias lidas';
-  if(rec){
-    const known=ledgerFind(rec.t);
-    body.textContent = known ? 'Confere com uma entrega no seu registro:' : 'Selo lido diretamente da imagem (sem correspondência no registro deste navegador):';
-    detail.style.display='block';
-    detail.innerHTML=`
-      <div class="r"><span>entregue a</span><span>${esc(rec.c)}</span></div>
-      <div class="r"><span>canal</span><span>${esc(rec.ch)}</span></div>
-      <div class="r"><span>licença</span><span>${esc(rec.l)}</span></div>
-      <div class="r"><span>data da entrega</span><span>${esc(rec.d)}</span></div>
-      <div class="r"><span>trace id</span><span class="mono">${esc(rec.t)}</span></div>`;
-  }else{
-    body.textContent='Conteúdo bruto do selo: '+esc(res.payload);
-    detail.style.display='none';
-  }
-  toast('Rastreio concluído.');
-};
-function esc(s){return String(s).replace(/[<>&"]/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;'}[c]));}
-</script>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>
