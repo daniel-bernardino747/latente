@@ -2,3 +2,7 @@ Thumbs.db
 .DS_Store
 node_modules/
 dist/
+
+# bancada: corpus e saidas nao versionados (ver docs/01-bancada.md §2.3)
+bench/corpus/
+bench/out/

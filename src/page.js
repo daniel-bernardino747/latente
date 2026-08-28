@@ -432,7 +432,7 @@ traceBtn.onclick=()=>{
     detail.innerHTML=`
       <div class="r"><span>entregue a</span><span>${esc(rec.c)}</span></div>
       <div class="r"><span>canal</span><span>${esc(rec.ch)}</span></div>
-      <div class="r"><span>licença</span><span>${esc(rec.l)}</span></div>
+      <div class="r"><span>etapa</span><span>${esc(rec.l)}</span></div>
       <div class="r"><span>data da entrega</span><span>${esc(rec.d)}</span></div>
       <div class="r"><span>trace id</span><span class="mono">${esc(rec.t)}</span></div>`;
   }else{
