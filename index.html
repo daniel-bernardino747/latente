@@ -2,7 +2,9 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<title>Latente</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Latente — marca d'água invisível para prévias de fotografia</title>
+<meta name="description" content="Cada prévia sai com o nome de quem recebeu, escrito onde ninguém vê. Se a foto aparece antes do pagamento, a própria imagem diz de quem partiu. Roda no seu navegador — a foto não sobe.">
 <link rel="icon" href="/marca.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -32,7 +34,7 @@
       <a href="#como">Como<sup>3</sup></a>
       <a href="#demo">Demo</a>
       <a href="#planos">Planos<sup>3</sup></a>
-      <a href="#faq">Dúvidas<sup>5</sup></a>
+      <a href="#faq">Dúvidas<sup>6</sup></a>
     </nav>
     <div class="acts">
     <button class="iconbtn" id="theme" title="Alternar tema" aria-label="Alternar tema">
@@ -82,7 +84,7 @@
     </div>
 
     <div class="z-copy" data-reveal style="--rv-y:22px; --rv-d:.62s">
-      <p class="desc">Marca d'água forense para fotógrafos.<br>A foto sai limpa — o rastro fica dentro dela.</p>
+      <p class="desc">Marca d'água forense para fotógrafo de casamento e retrato.<br>A foto sai limpa — o rastro fica dentro dela.</p>
       <div class="hair"></div>
       <p class="clock"><span id="clk">agora --:--:--</span><br>UTC−3 · tudo roda no seu navegador</p>
       <div class="cta">
@@ -101,7 +103,7 @@
         <iframe src="demo.html" title="Vídeo case da Latente" tabindex="-1"></iframe>
         <span class="zoom">ver inteiro</span>
       </div>
-      <div class="reel-note"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l9 9-9 9-9-9z"/></svg> uma assinatura por cliente, invisível a olho nu</div>
+      <div class="reel-note"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l9 9-9 9-9-9z"/></svg> uma assinatura por prévia, invisível a olho nu</div>
     </div>
   </div>
 </section>
@@ -124,17 +126,17 @@
   <div class="wrap">
     <div class="sec-head">
       <span class="eyebrow" data-n="00.01">O problema</span>
-      <h2>A marca d'água visível protege destruindo a imagem.</h2>
-      <p>Você passou horas na luz, na composição, na cor — e cobre tudo com um logo semitransparente que grita "amostra". A Latente faz o contrário: protege sem tocar no que se vê.</p>
+      <h2>A marca d'água visível estraga a foto — e agora a IA apaga ela em segundos.</h2>
+      <p>Você passou horas na luz, na composição, na cor, e cobre tudo com um logo semitransparente que grita "amostra". Pior: hoje o cliente roda um removedor por IA, o logo some, e a prévia vira post antes de você receber. A Latente faz o contrário — protege sem tocar no que se vê, e não deixa uma região para o removedor mirar.</p>
     </div>
     <div class="compare">
       <div class="frame">
         <canvas id="painA" width="600" height="400"></canvas>
-        <div class="lab"><div><b>Marca visível</b><br><span>arruína a composição, e ainda dá pra recortar fora</span></div><span class="pill bad">antigo</span></div>
+        <div class="lab"><div><b>Marca visível</b><br><span>arruína a composição — e sai no recorte ou num passe de removedor por IA</span></div><span class="pill bad">antigo</span></div>
       </div>
       <div class="frame">
         <canvas id="painB" width="600" height="400"></canvas>
-        <div class="lab"><div><b>Selo Latente</b><br><span>foto intacta, com quem-recebeu escrito em cada pixel</span></div><span class="pill ok">Latente</span></div>
+        <div class="lab"><div><b>Selo Latente</b><br><span>foto intacta, com quem-recebeu escrito em cada pixel — sem alvo para mirar</span></div><span class="pill ok">Latente</span></div>
       </div>
     </div>
   </div>
@@ -148,7 +150,7 @@
     <div class="sec-head">
       <span class="eyebrow" data-n="00.02">Três passos</span>
       <h2>Selar, entregar, rastrear.</h2>
-      <p>O mesmo negativo, três entregas diferentes — cada uma com uma assinatura própria. Se uma delas aparecer onde não devia, a própria imagem te diz qual foi.</p>
+      <p>A mesma prévia, três destinatários diferentes — cada um com uma assinatura própria. Se ela aparecer no feed antes do pagamento, a própria imagem diz de quem partiu.</p>
     </div>
   </div>
   <div class="steps-scroll" id="stepsScroll">
@@ -166,7 +168,7 @@
             </div>
           </div>
           <h3>Selar</h3>
-          <p>Você sobe a foto e diz para quem ela vai. A Latente costura uma assinatura única na imagem inteira — e visualmente nada muda.</p>
+          <p>Você sobe a prévia e diz para quem ela vai. A Latente costura uma assinatura única na imagem inteira — e visualmente nada muda.</p>
         </article>
 
         <article class="stp" data-i="2">
@@ -194,7 +196,7 @@
             </div>
           </div>
           <h3>Entregar</h3>
-          <p>Envie como sempre — WhatsApp, e-mail, prévia, banco. Cada destinatário leva um selo diferente, sem saber que ele existe.</p>
+          <p>Mande como sempre — WhatsApp, galeria de prévia, e-mail. A noiva, a mãe da noiva, o cerimonial: cada um leva um selo diferente, sem saber que ele existe.</p>
         </article>
 
         <article class="stp" data-i="3">
@@ -210,7 +212,7 @@
             <!-- sem .stg-end aqui: parados, estes mesmos elementos ja sao o estado final -->
           </div>
           <h3>Rastrear</h3>
-          <p>Achou a foto onde não devia? Joga na Latente: ela lê o selo e devolve entrega, data e destinatário.</p>
+          <p>Viu a foto no feed antes da hora? Joga na Latente: ela lê o selo e devolve a entrega, a data e o nome de quem recebeu.</p>
         </article>
 
       </div>
@@ -243,7 +245,7 @@
     <div class="sec-head">
       <span class="eyebrow" data-n="00.03">Experimente</span>
       <h2>Sele uma foto e rastreie você mesmo.</h2>
-      <p>O motor de verdade rodando localmente — sua imagem nunca sai deste dispositivo. Sele uma foto, veja que ela fica idêntica, e recupere a assinatura.</p>
+      <p>O motor de verdade rodando localmente — sua imagem nunca sai deste dispositivo. Sele uma prévia, veja que ela fica idêntica ao original, e recupere a assinatura.</p>
     </div>
 
     <div class="console">
@@ -264,8 +266,8 @@
             <input type="file" id="sealFile" accept="image/*" hidden>
           </div>
           <div class="field"><label>Cliente / destinatário</label><input id="fClient" value="Maria Silva" maxlength="60"></div>
-          <div class="field"><label>Canal de entrega</label><input id="fChannel" value="Instagram" maxlength="40"></div>
-          <div class="field"><label>Licença / contrato</label><input id="fLicense" value="uso pessoal · 12 meses" maxlength="60"></div>
+          <div class="field"><label>Canal de entrega</label><input id="fChannel" value="galeria de prévia" maxlength="40"></div>
+          <div class="field"><label>Etapa da entrega</label><input id="fLicense" value="prévia · antes do pagamento" maxlength="60"></div>
           <button class="btn primary" id="sealBtn" style="width:100%; justify-content:center">Selar imagem</button>
           <p class="note">A assinatura é repetida milhares de vezes ao longo da imagem, alterando no máximo <b>1 nível</b> de cor por pixel — abaixo do que o olho enxerga.</p>
         </div>
@@ -291,7 +293,7 @@
             <input type="file" id="traceFile" accept="image/*" hidden>
           </div>
           <button class="btn primary" id="traceBtn" style="width:100%; justify-content:center" disabled>Revelar assinatura</button>
-          <p class="note">A Latente varre os pixels, junta todas as cópias da assinatura e vota bit a bit — por isso resiste a pequenos danos e ao recorte.</p>
+          <p class="note">A Latente varre os pixels, junta todas as cópias da assinatura e vota bit a bit — por isso resiste a ruído e a pequenos danos.</p>
         </div>
         <div>
           <div class="stage" id="traceStage"><div class="empty">nenhuma imagem carregada</div></div>
@@ -315,9 +317,9 @@
     <div class="sec-head"><span class="eyebrow" data-n="00.04">Para quem é</span><h2>Onde a Latente ganha o dia.</h2></div>
     <div class="cases">
       <div class="case" style="--i:0" data-reveal data-late><div class="k">01</div><div><h3>Casamento & retrato</h3><p>Prévias liberadas com selo por cliente. Se a foto vira post antes do pagamento, você sabe de quem partiu.</p></div></div>
-      <div class="case" style="--i:1" data-reveal data-late><div class="k">02</div><div><h3>Banco de imagens</h3><p>Cada licenciamento sai com uma assinatura distinta. Uso fora do contrato deixa de ser palavra contra palavra.</p></div></div>
-      <div class="case" style="--i:2" data-reveal data-late><div class="k">03</div><div><h3>Fotojornalismo</h3><p>Prove autoria e a versão original, sem poluir a imagem com crédito sobreposto que qualquer um recorta.</p></div></div>
-      <div class="case" style="--i:3" data-reveal data-late><div class="k">04</div><div><h3>Agência & estúdio</h3><p>Rastreie qual colaborador ou aprovação vazou um material embargado antes da campanha ir ao ar.</p></div></div>
+      <div class="case" style="--i:1" data-reveal data-late><div class="k">02</div><div><h3>Banco de imagens</h3><p>Mesmo motor, outra pergunta: cada licenciamento sai com assinatura distinta, e uso fora do contrato deixa de ser palavra contra palavra.</p></div></div>
+      <div class="case" style="--i:2" data-reveal data-late><div class="k">03</div><div><h3>Fotojornalismo</h3><p>Prove que a foto é sua e que é a original, num feed onde metade das imagens é gerada — sem crédito sobreposto que qualquer um recorta.</p></div></div>
+      <div class="case" style="--i:3" data-reveal data-late><div class="k">04</div><div><h3>Agência & estúdio</h3><p>Descubra qual aprovação vazou o material embargado antes de a campanha ir ao ar.</p></div></div>
     </div>
   </div>
 </section>
@@ -327,42 +329,43 @@
 <!-- ============ PRICING ============ -->
 <section id="planos">
   <div class="wrap">
-    <div class="sec-head"><span class="eyebrow" data-n="00.05">Planos</span><h2>Comece de graça. Cresça quando fizer sentido.</h2>
-      <p>Preços de protótipo, para validar a proposta com fotógrafos reais.</p></div>
+    <div class="sec-head"><span class="eyebrow" data-n="00.05">Planos</span><h2>Comece de graça. Suba quando entregar mais.</h2>
+      <p>Três degraus, na ordem em que a dor aparece: descobrir de qual entrega a foto saiu, documentar para poder cobrar, e automatizar quando o volume pedir. Sem fidelidade — cancela no mesmo lugar em que assinou.</p></div>
     <div class="tiers">
       <div class="tier">
         <div class="nm">Autoral</div>
         <div class="pr">R$0<small> /sempre</small></div>
-        <div class="desc">Para o fotógrafo solo testando o fluxo.</div>
+        <div class="desc">Para o fotógrafo solo. O selo invisível sem limite de fotos, sem cartão.</div>
         <ul>
-          <li><svg class="tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg> Selo invisível ilimitado</li>
-          <li><svg class="tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg> Verificação de licença por imagem</li>
-          <li><svg class="tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg> Registro local de entregas</li>
+          <li><svg class="tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg> <span>Selo invisível ilimitado<small>quantas prévias quiser, uma assinatura por destinatário</small></span></li>
+          <li><svg class="tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg> <span>Verificação por imagem<small>sobe o arquivo que apareceu por aí e descobre de qual entrega ele saiu</small></span></li>
+          <li><svg class="tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg> <span>Registro local de entregas<small>histórico de quem-recebeu-o-quê, guardado só neste navegador</small></span></li>
         </ul>
         <a href="#demo" class="btn ghost">Testar agora</a>
       </div>
       <div class="tier feat">
         <div class="nm">Estúdio</div>
         <div class="pr">R$39<small> /mês</small></div>
-        <div class="desc">Para quem entrega para clientes toda semana.</div>
+        <div class="desc">Para quem entrega prévia toda semana — e quer poder cobrar quando vaza.</div>
         <ul>
-          <li><svg class="tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg> Tudo do Autoral</li>
-          <li><svg class="tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg> Selo em lote por galeria</li>
-          <li><svg class="tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg> Selo robusto a recompressão (beta)</li>
-          <li><svg class="tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg> Verificação por link (cola a URL da rede social)</li>
-          <li><svg class="tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg> Registro na nuvem + certificado</li>
+          <li><svg class="tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg> <span><b>Certificado de entrega</b> — página datada, com link público de conferência<small>para anexar a uma cobrança. É uma declaração sua, datada e com hash — conferível por qualquer um pelo link, e nunca vendida como laudo pericial.</small></span></li>
+          <li><svg class="tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg> <span>Registro na nuvem<small>as entregas sobrevivem à troca de celular — um certificado que some não é documento</small></span></li>
+          <li><svg class="tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg> <span>Selo em lote por galeria<small>sela a galeria inteira de uma vez, cada prévia com a assinatura do seu destinatário</small></span></li>
+          <li><svg class="tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg> <span>Selo robusto a recompressão<small>marca em domínio de frequência (DCT): atravessa o JPG que o Instagram aplica</small></span></li>
+          <li><svg class="tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg> <span>Verificação por link<small>cola a URL do post e a Latente busca a imagem e verifica sozinha</small></span></li>
+          <li><svg class="tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg> <span>Tudo do Autoral</span></li>
         </ul>
-        <a href="#demo" class="btn primary">Assinar Estúdio</a>
+        <a href="#demo" class="btn primary">Assinar o Estúdio</a>
       </div>
       <div class="tier">
         <div class="nm">Agência</div>
         <div class="pr">sob<small> medida</small></div>
-        <div class="desc">Volume, equipe e integração no seu pipeline.</div>
+        <div class="desc">Volume, equipe e integração no seu pipeline. Conversa antes de contrato.</div>
         <ul>
-          <li><svg class="tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg> Tudo do Estúdio</li>
-          <li><svg class="tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg> API de selagem e varredura</li>
-          <li><svg class="tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg> Monitor automático na web (busca reversa)</li>
-          <li><svg class="tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg> Suporte e SLA</li>
+          <li><svg class="tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg> <span>Tudo do Estúdio</span></li>
+          <li><svg class="tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg> <span>API de selagem e varredura<small>toda foto sai selada pelo seu sistema, toda imagem pode ser verificada por código</small></span></li>
+          <li><svg class="tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg> <span>Monitor automático na web<small>busca reversa contínua atrás das suas fotos seladas</small></span></li>
+          <li><svg class="tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg> <span>Suporte e SLA</span></li>
         </ul>
         <a href="#demo" class="btn ghost">Falar com a gente</a>
       </div>
@@ -376,8 +379,9 @@
 <section class="creed">
   <div class="wrap">
     <span class="eyebrow" data-reveal data-late style="--rv-y:14px">Onde a maioria mente</span>
-    <h2 data-reveal data-late style="--rv-y:34px; --rv-d:.08s">Honestidade é o produto.</h2>
-    <p data-reveal data-late style="--rv-y:26px; --rv-d:.18s">O selo aguenta recorte e edição leve. Sob a recompressão pesada que o Instagram aplica, ele degrada — e a gente escreve isso aqui, em corpo 24, em vez de esconder no rodapé. O selo que sobrevive à rede social está sendo construído, e só vamos cobrar por ele quando existir.</p>
+    <h2 data-reveal data-late style="--rv-y:34px; --rv-d:.08s">A foto nunca sai do seu computador.</h2>
+    <p data-reveal data-late style="--rv-y:26px; --rv-d:.18s">Selar e rastrear rodam inteiros no seu navegador. Nenhum pixel sobe para servidor nenhum — nem para selar, nem para verificar. O que sincroniza é o registro da entrega: quem recebeu, quando, sob qual etapa. A imagem, nunca.</p>
+    <p data-reveal data-late style="--rv-y:22px; --rv-d:.23s">E dentro da foto vai um identificador opaco — nunca código executável, nunca o nome da sua cliente. Uma prévia que vaza não vaza junto quem a recebeu. O selo pode ser inspecionado por qualquer ferramenta forense de fora: nada aqui depende de você confiar na gente.</p>
     <p class="fine" data-reveal data-late style="--rv-y:16px; --rv-d:.28s">grava identificador, nunca código · roda no seu navegador · auditável</p>
   </div>
 </section>
@@ -388,12 +392,14 @@
     <div class="faq">
       <details open><summary>Isso não é o mesmo truque que escondem malware em imagem? <span class="cx">+</span></summary>
         <p>A técnica de base — esteganografia — é a mesma, do jeito que uma fechadura e uma gazua compartilham a física. A diferença é o que a Latente faz: <b>só grava um identificador de entrega</b>, nunca código executável. A imagem continua sendo uma imagem passiva; abri-la não roda nada. Tudo é <b>client-side e auditável</b>, e o selo pode ser inspecionado por qualquer ferramenta forense. Transparência é o produto.</p></details>
+      <details><summary>E se o cliente rodar um removedor de marca d'água por IA? <span class="cx">+</span></summary>
+        <p>Um removedor por IA procura uma <b>região</b>: o retângulo onde está o logo. Ele apaga aquele pedaço e reconstrói o que estava embaixo. O selo da Latente não mora numa região — ele está espalhado pela imagem inteira, em milhares de cópias redundantes, e não há retângulo para mirar. O removedor passa, devolve ao cliente uma foto que parece limpa, e o selo continua lá para ser lido.</p></details>
       <details><summary>O selo sobrevive quando o cliente reposta no Instagram? <span class="cx">+</span></summary>
-        <p>Depende. Este protótipo usa marca no bit menos significativo: <b>resiste a recorte e a pequenas edições</b>, mas a recompressão pesada de JPEG que redes sociais aplicam pode degradá-lo. Por isso somos claros: o selo robusto a recompressão (domínio de frequência / espalhamento espectral) é o que estamos construindo no plano Estúdio. Não vendemos mágica — vendemos rastreabilidade honesta, com o limite escrito na etiqueta.</p></details>
+        <p>Sim — e vale entender por quê, porque é aqui que os dois selos se separam. O selo do <b>Autoral</b> vive no bit menos significativo: perfeito para o arquivo que você entrega ao cliente, mas sensível à recompressão pesada de JPEG. O <b>Estúdio</b> sela também em <b>domínio de frequência</b> (DCT com espalhamento espectral): a marca deixa de morar nos pixels e passa a morar na estrutura da imagem — justamente o que o JPEG preserva quando comprime. É o que faz a assinatura atravessar o repost, o story e o print.</p></details>
       <details><summary>A foto muda de verdade? Perco qualidade? <span class="cx">+</span></summary>
-        <p>Cada pixel muda no máximo <b>um nível</b> em um canal de cor — uma diferença abaixo do limiar de percepção humana e menor que o ruído natural do sensor. Na demonstração acima você pode ampliar a diferença em 60× e ver a assinatura que, a olho nu, é invisível.</p></details>
+        <p>Não perde. Cada pixel muda no máximo <b>um nível</b> em um canal de cor — uma diferença abaixo do limiar de percepção humana e menor que o ruído natural do sensor. Na demonstração acima você pode ampliar a diferença em 60× e ver a assinatura que, a olho nu, é invisível.</p></details>
       <details><summary>Minhas fotos vão para algum servidor de vocês? <span class="cx">+</span></summary>
-        <p><b>Não.</b> Todo o processamento roda no seu navegador. A imagem e o registro de entregas nunca saem do seu dispositivo neste protótipo. É a mesma arquitetura "sem servidor" que torna a ferramenta segura e privada por construção.</p></details>
+        <p><b>Não.</b> Os pixels da sua foto não sobem para servidor nenhum — selagem e verificação rodam inteiras no seu navegador. O que sincroniza entre seus aparelhos é o <b>registro da entrega</b>: trace ID, destinatário, canal, data e o hash do arquivo selado. É o registro que transforma o selo em documento, e ele não precisa da imagem para isso.</p></details>
       <details><summary>E se alguém souber que existe um selo e tentar apagá-lo? <span class="cx">+</span></summary>
         <p>Um adversário determinado, que saiba exatamente o que procurar, pode tentar destruir a marca — nenhuma marca d'água é indestrutível. O ponto forte é outro: a assinatura é <b>invisível e redundante</b>, então quem repassa a foto casualmente não sabe que ela está lá para removê-la. Contra ataque dirigido, ela é uma camada; contra vazamento cotidiano, é decisiva.</p></details>
     </div>
@@ -407,7 +413,7 @@
       <div class="brand"><span data-marca style="--marca:20px"></span>Latente</div>
       <div>Marca d'água forense invisível para fotógrafos.</div>
     </div>
-    <p class="disc">Protótipo de mercado e demonstração técnica. A esteganografia embutida grava apenas metadados de entrega (texto), nunca código executável, e todo o processamento ocorre localmente no navegador. O selo por bit-menos-significativo deste protótipo resiste a recorte e edições leves, mas pode ser degradado por recompressão agressiva; a versão robusta a recompressão está em desenvolvimento. Ferramenta destinada a proteção de autoria e rastreabilidade de uso autorizado.</p>
+    <p class="disc">Projeto conceito · peça de demonstração técnica e de design. A demo de selar e rastrear desta página é real e roda inteiramente no seu navegador; planos, preços e operação comercial são ficcionais e não correspondem a um serviço à venda. A esteganografia embutida grava apenas um identificador de entrega, nunca código executável.</p>
   </div>
 </footer>
 

@@ -1,5 +1,9 @@
 # Latente — Produto
 
+> **Projeto pausado em 2026-08-28.** A landing (`index.html`) virou peça de portfólio e
+> apresenta a Latente como produto acabado — ela **não** reflete mais este documento.
+> Este arquivo continua sendo a verdade. Ver [`ESTADO.md`](ESTADO.md).
+
 Fonte da verdade do **o quê** e do **porquê**. Preços e o conteúdo de cada plano moram em
 `PLANOS.md`; linguagem visual e de interface, em `DESIGN.md`; estado técnico e histórico,
 em `HANDOFF.md`.
@@ -52,13 +56,19 @@ Consequências diretas:
 
 ## 4. Para quem
 
-**ICP primário:** fotógrafo autoral / de banco de imagens no Brasil que **vende a mesma
-imagem para mais de um comprador** e já teve uso fora do combinado. É onde a pergunta
-"esse uso é autorizado?" existe de verdade.
+**ICP primário:** fotógrafo de casamento e retrato no Brasil que libera **prévias** para
+cliente e fornecedores antes do pagamento final, e já viu foto circular antes da hora.
+A pergunta que dói é _"de qual prévia isso vazou?"_ — e ela tem resposta binária, sem
+depender de contrato escrito.
 
-**Adjacentes (mesmo motor, copy diferente):** casamento e retrato (entrega para cliente
-final e fornecedores), fotojornalismo (procedência), agência e estúdio com volume
-(pipeline e equipe).
+O adversário concreto deste ICP não é o comprador que extrapola licença: é o cliente que
+roda um **removedor de marca d'água por IA** na prévia e posta. Isso torna a pergunta
+"o selo LSB sobrevive a um passe de removedor por IA?" um teste de bancada obrigatório —
+ver `pesquisa/01-reposicionamento-icp.md` §3.
+
+**Adjacentes (mesmo motor, copy diferente):** banco de imagens e licenciamento
+multi-comprador (onde a pergunta vira verificação de licença), fotojornalismo
+(procedência), agência e estúdio com volume (pipeline e equipe).
 
 **Não é para:** quem quer esconder mensagem/segredo em imagem (isso é `../stego-chat`,
 outro produto) nem para quem quer marca d'água ostensiva de marketing.
@@ -123,10 +133,12 @@ A promessa "nada sobe pra servidor" não pode virar mentira quando entra conta. 
 | Dado | Sobe? | Observação |
 |---|---|---|
 | Pixels da foto | **Não** | selagem e extração continuam no navegador |
+| Consulta de `seal_id` na verificação | Sim | **96 bits**, não a foto. É o que o selo opaco passou a exigir (`docs/04-decisoes.md` D1) |
 | Trace ID, comprador, canal, licença, data | Sim | é o registro; é o que vira prova |
 | Hash (SHA-256) do arquivo selado | Sim | prova a identidade do arquivo sem guardá-lo |
 | Miniatura da foto | **Opcional, desligada por padrão** | só se o usuário ligar, para reconhecer a entrega na lista |
 | Imagem buscada na verificação por link | Sim (v3) | é uma imagem **pública** que o servidor baixa, não um arquivo do usuário |
+| Chave de uma entrega, quando revelada em disputa | Sim, **só por ação explícita do dono** | libera aquela entrega e nenhuma outra (`docs/04-decisoes.md` D2) |
 
 Toda tela que envolva rede precisa dizer, na própria tela, o que está saindo do
 dispositivo. A copy do FAQ e do rodapé precisa ser atualizada junto com o v1 — hoje ela
@@ -144,15 +156,28 @@ afirma zero-servidor sem ressalva.
 
 ```
 User        id, email, nome, plano, criado_em
-Delivery    id, user_id, trace_id, comprador, canal, licenca,
-            entregue_em, hash_arquivo, thumb_url?, origem(local|nuvem), revogado_em?
+Delivery    id, user_id, trace_id, seal_id, comprador, canal, licenca,
+            entregue_em, hash_arquivo, thumb_url?, origem(local|nuvem), revogado_em?,
+            selado_em, assinatura, chave_revelada_em?
 Check       id, user_id?, delivery_id?, resultado(autorizado|nao_vendido|fora_de_licenca),
             confianca, criado_em, fonte(imagem|link)
 Certificate id, delivery_id, emitido_em, url_publica
 ```
 
-`trace_id` é curto e legível (hoje `A` + 4 hex) porque aparece no certificado e em
-conversa com cliente. Precisa continuar único **por conta**, não globalmente.
+**Dois identificadores, porque os requisitos brigam** (`docs/04-decisoes.md` D1):
+
+- `trace_id` — curto e legível (`A1F3`), aparece no certificado e em conversa com cliente.
+  Único **por conta**.
+- `seal_id` — **é o que vai dentro da imagem**: 80 bits aleatórios, único **globalmente**,
+  opaco e não-enumerável. Nunca é mostrado.
+
+⚠️ O `newId()` de hoje (`src/page.js:327`) dá 16 bits — numa galeria de 500 prévias a chance
+de colisão é ~85%, e colisão aqui é certificado datado com o nome errado. Corrigir na Fase 1
+(`docs/00-plano.md` §4).
+
+`selado_em` + `assinatura` **não são opcionais e não dá para acrescentar depois**: são o que
+prova que o registro é anterior ao vazamento, e portanto que a chave revelada em disputa não
+foi escolhida depois de ver a foto (`docs/04-decisoes.md` D2).
 
 ## 11. Planos e gating
 
@@ -198,6 +223,8 @@ Fora da linha de código, e antes do v2: **testar a proposta com fotógrafos rea
 robustez é cara; validar que verificação de licença é a dor certa vem antes.
 
 ## 15. Decisões em aberto
+
+_Decisões já fechadas, com data e consequências, em `docs/04-decisoes.md`._
 
 1. **A licença típica permite o comprador republicar?** Decide se "achou no Insta do
    próprio comprador" é uso legítimo ou violação — e portanto qual é o desfecho da demo e
